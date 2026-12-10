@@ -1,3 +1,4 @@
+በጠየቅከው መሠረት «የግል ገጽ ክፈት →»፣ «ሰነድ ይመልከቱ ↗»፣ «መረጃ ቅዳ» እና «አጽዳ» የሚሉትን አዝራሮች በማጥፋት፣ የተገኘው የመዝገብ ፎቶ እና መረጃ ከታየ 2 ሰከንድ (2000ms) በኋላ በራሱ ወደ ./personal.html እንዲሄድ አድርጌ ሙሉውን ኮድ አዘምኜልሃለሁ።
 <!DOCTYPE html>
 <html lang="am">
 <head>
@@ -602,7 +603,6 @@ font-weight:700;
 min-height:18px
 }
 
-/* በምስሉ መሰረት የተቀረጸ የመዝገብ ካርድ */
 .record-preview{
 margin-top:18px;
 text-align:left;
@@ -633,45 +633,12 @@ box-shadow:0 4px 12px rgba(0,0,0,0.08)
 display:grid;
 gap:9px;
 font-size:13.5px;
-color:var(--ink);
-margin-bottom:18px
+color:var(--ink)
 }
 .record-field-row b{
 color:var(--kw-green);
 font-weight:700
 }
-.record-actions{
-display:flex;
-flex-direction:column;
-gap:10px
-}
-.record-actions-row{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px
-}
-.btn-copy-soft{
-background:#ffffff;
-color:var(--kw-green);
-border:1.5px solid var(--kw-green);
-padding:11px 16px;
-border-radius:7px;
-font-size:13px;
-font-weight:700;
-cursor:pointer
-}
-.btn-copy-soft:hover{background:#f3faf6}
-.btn-clear-soft{
-background:#ffffff;
-color:var(--kw-red);
-border:1.5px solid #e2b4b9;
-padding:11px 16px;
-border-radius:7px;
-font-size:13px;
-font-weight:700;
-cursor:pointer
-}
-.btn-clear-soft:hover{background:#fff6f7}
 
 .secure{
 font-size:11.5px;
@@ -1156,14 +1123,6 @@ required>
 <img id="previewPhoto" class="record-photo" src="" alt="የተመዝጋቢ ፎቶ">
 </div>
 <div class="record-fields" id="previewFields"></div>
-<div class="record-actions">
-<a class="btn green" id="openPersonalBtn" href="./personal.html">የግል ገጽ ክፈት →</a>
-<a class="btn" id="viewDocBtn" href="#" target="_blank" rel="noopener" style="display:none">📄 ሰነድ ይመልከቱ ↗</a>
-<div class="record-actions-row">
-<button type="button" class="btn-copy-soft" id="copyRecordBtn">📋 መረጃ ቅዳ</button>
-<button type="button" class="btn-clear-soft" id="clearRecordBtn">አጽዳ</button>
-</div>
-</div>
 </div>
 
 <div class="secure">🔒 የመረጃ ማሳያ ቅጽ · ለኦፊሴላዊ ማረጋገጫ የሚመለከታቸውን ተቋማት ይጠቀሙ</div>
@@ -1274,9 +1233,6 @@ Embassy of the State of Kuwait · Bole Road, House No. 128, Addis Ababa, Ethiopi
 </footer>
 
 <script>
-// ======================================
-// 1. የሞባይል ሜኑ እና የሞዳል አስተዳደር
-// ======================================
 const navLinks = document.getElementById("navlinks");
 const menuToggle = document.getElementById("menuToggle");
 const apptModal = document.getElementById("apptModal");
@@ -1303,9 +1259,6 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// ======================================
-// 2. የኤምባሲ የቀጥታ የስራ ሰዓት ሁኔታ (አዲስ አበባ EAT)
-// ======================================
 function updateOfficeStatus() {
   const badge = document.getElementById("officeStatusBadge");
   if (!badge) return;
@@ -1340,9 +1293,6 @@ function updateOfficeStatus() {
 updateOfficeStatus();
 setInterval(updateOfficeStatus, 60000);
 
-// ======================================
-// 3. የአገልግሎት ማጣሪያ እና የቀጥታ ፍለጋ
-// ======================================
 const filterButtons = document.querySelectorAll(".filter-btn");
 const serviceCards = document.querySelectorAll(".service");
 const serviceSearch = document.getElementById("serviceSearch");
@@ -1377,9 +1327,6 @@ filterButtons.forEach(btn => {
 
 serviceSearch?.addEventListener("input", applyServiceFilters);
 
-// ======================================
-// 4. የግል መዝገቦች ዝርዝር (PERSONAL RECORDS)
-// ======================================
 const personalRecords = {
   "123466": {
     name: "M/rs Kalkidan Dorsiso Wakayo",
@@ -1428,9 +1375,6 @@ const personalRecords = {
   }
 };
 
-// ======================================
-// 5. ኮድ ማረጋገጫ (Min 6, Max 10, A-Z & 0-9) እና ወደ personal.html ራስ-ሰር መሄድ
-// ======================================
 const form = document.getElementById("passportForm");
 const input = document.getElementById("recordCode");
 const charCounter = document.getElementById("charCounter");
@@ -1440,9 +1384,6 @@ const button = document.getElementById("findButton");
 const recordPreview = document.getElementById("recordPreview");
 const previewPhoto = document.getElementById("previewPhoto");
 const previewFields = document.getElementById("previewFields");
-const viewDocBtn = document.getElementById("viewDocBtn");
-const copyRecordBtn = document.getElementById("copyRecordBtn");
-const clearRecordBtn = document.getElementById("clearRecordBtn");
 const recentSearchesWrap = document.getElementById("recentSearchesWrap");
 const recentSearchesList = document.getElementById("recentSearchesList");
 
@@ -1450,11 +1391,9 @@ const MIN_CODE_LEN = 6;
 const MAX_CODE_LEN = 10;
 const CODE_REGEX = /^[A-Z0-9]{6,10}$/;
 const RECENT_KEY = "kuwaitEmbassyRecentCodes";
-const AUTO_REDIRECT_MS = 2500;
+const AUTO_REDIRECT_MS = 2000;
 
-let currentMatchedPerson = null;
 let redirectTimer = null;
-let countdownInterval = null;
 
 const fallbackAvatar = "data:image/svg+xml;utf8," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="148" height="184" viewBox="0 0 148 184"><rect width="148" height="184" fill="#e5efe9"/><circle cx="74" cy="64" r="28" fill="#9db8a8"/><path d="M26 160c0-28 22-48 48-48s48 20 48 48" fill="#9db8a8"/></svg>'
@@ -1465,10 +1404,6 @@ function stopAutoRedirect() {
     clearTimeout(redirectTimer);
     redirectTimer = null;
   }
-  if (countdownInterval) {
-    clearInterval(countdownInterval);
-    countdownInterval = null;
-  }
   if (redirectNotice) {
     redirectNotice.textContent = "";
   }
@@ -1476,23 +1411,10 @@ function stopAutoRedirect() {
 
 function startAutoRedirectToPersonal() {
   stopAutoRedirect();
-  const startTime = Date.now();
-
-  function updateCountdownText() {
-    const elapsed = Date.now() - startTime;
-    const remainingSec = Math.max(0, Math.ceil((AUTO_REDIRECT_MS - elapsed) / 1000));
-    if (remainingSec > 0) {
-      redirectNotice.textContent = `⏳ በ ${remainingSec} ሰከንድ ውስጥ ወደ personal.html በራሱ ይሄዳል...`;
-    } else {
-      redirectNotice.textContent = `🚀 ወደ personal.html በመሄድ ላይ...`;
-    }
-  }
-
-  updateCountdownText();
-  countdownInterval = setInterval(updateCountdownText, 250);
+  redirectNotice.textContent = "⏳ ከ2 ሰከንድ በኋላ ወደ personal.html በራሱ ይሄዳል...";
 
   redirectTimer = setTimeout(() => {
-    stopAutoRedirect();
+    redirectTimer = null;
     window.location.href = "./personal.html";
   }, AUTO_REDIRECT_MS);
 }
@@ -1599,7 +1521,6 @@ function findPersonByCode(rawCode) {
 }
 
 function renderRecordPreview(person, matchedCode) {
-  currentMatchedPerson = person;
   previewPhoto.src = person.photo || fallbackAvatar;
   previewFields.innerHTML = `
     <div class="record-field-row"><b>ስም፦</b> ${person.name}</div>
@@ -1609,13 +1530,6 @@ function renderRecordPreview(person, matchedCode) {
     <div class="record-field-row"><b>የትውልድ ቀን / እድሜ፦</b> ${person.dob} (${person.age})</div>
     <div class="record-field-row"><b>የመግቢያ ኮድ፦</b> ${matchedCode}</div>
   `;
-
-  if (person.doc) {
-    viewDocBtn.href = person.doc;
-    viewDocBtn.style.display = "inline-flex";
-  } else {
-    viewDocBtn.style.display = "none";
-  }
 
   recordPreview.classList.add("show");
 }
@@ -1666,8 +1580,10 @@ form.addEventListener("submit", function(event) {
     saveRecentCode(code);
 
     message.style.color = "#005a34";
-    message.textContent = "መዝገብዎ በትክክል ተገኝቷል። ዝርዝር መረጃው ከታች ቀርቧል።";
+    message.textContent = "መዝገብ በትክክል ተገኝቷል። ዝርዝር መረጃው ከታች ቀርቧል።";
     renderRecordPreview(found.person, found.code);
+    button.disabled = true;
+    button.textContent = "በመሄድ ላይ...";
     startAutoRedirectToPersonal();
   } catch (error) {
     message.style.color = "#ce1126";
@@ -1677,35 +1593,6 @@ form.addEventListener("submit", function(event) {
   }
 });
 
-copyRecordBtn?.addEventListener("click", async () => {
-  if (!currentMatchedPerson) return;
-  const summary = `ስም: ${currentMatchedPerson.name} | ፓስፖርት: ${currentMatchedPerson.passport} | ELMIS: ${currentMatchedPerson.elmis} | ቪዛ: ${currentMatchedPerson.visa}`;
-  try {
-    await navigator.clipboard.writeText(summary);
-    copyRecordBtn.textContent = "✓ ተቀድቷል";
-    setTimeout(() => {
-      copyRecordBtn.textContent = "📋 መረጃ ቅዳ";
-    }, 2000);
-  } catch {}
-});
-
-clearRecordBtn?.addEventListener("click", () => {
-  stopAutoRedirect();
-  input.value = "";
-  updateInputState();
-  message.textContent = "";
-  currentMatchedPerson = null;
-  recordPreview.classList.remove("show");
-  sessionStorage.removeItem("personalRecord");
-  sessionStorage.removeItem("personalAccessCode");
-  button.disabled = false;
-  button.textContent = "መዝገቤን ፈልግ →";
-  input.focus();
-});
-
-// ======================================
-// 6. የቆንስላ ቀጠሮ ፈጣን ማስያዣ ሞዳል
-// ======================================
 const openApptModalBtn = document.getElementById("openApptModalBtn");
 const openApptFootBtn = document.getElementById("openApptFootBtn");
 const closeApptModalBtn = document.getElementById("closeApptModalBtn");
@@ -1759,3 +1646,4 @@ renderRecentCodes();
 
 </body>
 </html>
+
