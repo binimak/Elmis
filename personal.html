@@ -138,9 +138,7 @@ button{cursor:pointer}
 .header-nav a:hover{color:#fff}
 
 /* MAIN */
-.main-content{
- padding:27px 30px 35px;
-}
+.main-content{padding:27px 30px 35px}
 .breadcrumb{
  color:var(--muted);
  font-size:11px;
@@ -177,7 +175,8 @@ button{cursor:pointer}
  white-space:nowrap;
 }
 .demo-dot{
- width:8px;height:8px;
+ width:8px;
+ height:8px;
  border-radius:50%;
  background:#1b9b6a;
 }
@@ -210,7 +209,8 @@ button{cursor:pointer}
  overflow:hidden;
 }
 .avatar img{
- width:100%;height:100%;
+ width:100%;
+ height:100%;
  object-fit:cover;
 }
 .profile-name{
@@ -243,7 +243,7 @@ button{cursor:pointer}
  white-space:nowrap;
 }
 
-/* SUMMARY CARDS */
+/* SUMMARY */
 .summary-grid{
  display:grid;
  grid-template-columns:repeat(3,1fr);
@@ -265,7 +265,8 @@ button{cursor:pointer}
  gap:8px;
 }
 .summary-icon{
- width:36px;height:36px;
+ width:36px;
+ height:36px;
  display:grid;
  place-items:center;
  background:#e9f3fb;
@@ -347,7 +348,7 @@ button{cursor:pointer}
  unicode-bidi:plaintext;
 }
 
-/* VISA BANNER */
+/* VISA OVERVIEW */
 .visa-overview{
  display:grid;
  grid-template-columns:1fr 1fr;
@@ -371,35 +372,45 @@ button{cursor:pointer}
  overflow-wrap:anywhere;
 }
 
-/* DOCUMENTS */
+/* LARGE DOCUMENT PREVIEW */
 .documents{
  display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:14px;
+ grid-template-columns:1fr;
+ gap:24px;
+ width:100%;
 }
 .doc-card{
+ width:100%;
+ max-width:820px;
+ margin:0 auto;
  border:1px solid var(--border);
- border-radius:12px;
- padding:12px;
+ border-radius:16px;
+ padding:18px;
  background:#fbfcfe;
  text-align:center;
- min-width:0;
+ box-shadow:0 5px 18px rgba(20,55,90,.07);
 }
 .doc-card img{
+ display:block;
  width:100%;
- height:170px;
+ height:auto;
+ aspect-ratio:1 / 1.414;
  object-fit:contain;
- background:#f1f5fa;
- border:1px solid #e5ebf2;
- border-radius:8px;
+ background:#eef2f7;
+ border:1px solid #e1e7ef;
+ border-radius:10px;
+ padding:7px;
 }
 .doc-card a{
  display:block;
  text-decoration:none;
  color:#17649b;
- font-size:11px;
+ font-size:14px;
  font-weight:800;
- margin-top:10px;
+ margin-top:14px;
+ padding:11px;
+ background:#eaf3fb;
+ border-radius:9px;
  overflow-wrap:anywhere;
 }
 .empty-docs{
@@ -423,7 +434,10 @@ button{cursor:pointer}
  font-size:11px;
  line-height:2;
 }
-.info-notice strong{display:block;margin-bottom:5px}
+.info-notice strong{
+ display:block;
+ margin-bottom:5px;
+}
 
 /* FOOTER */
 .site-footer{
@@ -496,20 +510,33 @@ html[dir="ltr"] body{
 html[dir="ltr"] .profile-meta{direction:ltr}
 html[dir="ltr"] .info-value.ltr{text-align:left}
 html[dir="ltr"] .footer-bottom{direction:ltr}
-html[dir="ltr"] .info-value{direction:auto}
 html[dir="ltr"] .header-nav{direction:ltr}
 
 /* MOBILE */
 @media(max-width:700px){
  .page{margin:0}
  .site-header{padding:16px 14px}
- .header-main{align-items:flex-start;flex-wrap:wrap}
- .brand-logo{width:44px;height:44px;font-size:19px}
+ .header-main{
+  align-items:flex-start;
+  flex-wrap:wrap;
+ }
+ .brand-logo{
+  width:44px;
+  height:44px;
+  font-size:19px;
+ }
  .brand-name{font-size:13px}
  .brand-subtitle{font-size:9px}
  .header-actions{gap:5px}
- .lang-btn,.header-print{padding:8px 10px;font-size:10px}
- .header-nav{gap:17px;margin-top:15px;padding-top:12px}
+ .lang-btn,.header-print{
+  padding:8px 10px;
+  font-size:10px;
+ }
+ .header-nav{
+  gap:17px;
+  margin-top:15px;
+  padding-top:12px;
+ }
  .header-nav a{font-size:10px}
  .main-content{padding:20px 12px 25px}
  .page-heading h1{font-size:19px}
@@ -522,14 +549,32 @@ html[dir="ltr"] .header-nav{direction:ltr}
   padding:15px;
   border-radius:13px;
  }
- .avatar{width:70px;height:82px;font-size:27px}
+ .avatar{
+  width:70px;
+  height:82px;
+  font-size:27px;
+ }
  .profile-name{font-size:14px}
  .profile-caption{font-size:9px}
- .profile-meta{font-size:9px;gap:8px;margin-top:10px}
- .profile-tag{grid-column:1/-1;justify-self:start}
+ .profile-meta{
+  font-size:9px;
+  gap:8px;
+  margin-top:10px;
+ }
+ .profile-tag{
+  grid-column:1/-1;
+  justify-self:start;
+ }
  .summary-grid{gap:8px}
- .summary-card{padding:11px 9px;border-radius:10px}
- .summary-icon{width:29px;height:29px;font-size:14px}
+ .summary-card{
+  padding:11px 9px;
+  border-radius:10px;
+ }
+ .summary-icon{
+  width:29px;
+  height:29px;
+  font-size:14px;
+ }
  .summary-label{font-size:9px}
  .summary-value{font-size:11px}
  .section-title{padding:12px}
@@ -544,28 +589,62 @@ html[dir="ltr"] .header-nav{direction:ltr}
  .visa-box{padding:12px}
  .visa-box .label{font-size:9px}
  .visa-box .value{font-size:11px}
- .documents{gap:9px}
- .doc-card{padding:8px}
- .doc-card img{height:115px}
- .doc-card a{font-size:9px}
+
+ /* LARGE DOCUMENT ON PHONE */
+ .documents{
+  grid-template-columns:1fr;
+  gap:16px;
+ }
+ .doc-card{
+  width:100%;
+  max-width:100%;
+  padding:10px;
+  border-radius:12px;
+ }
+ .doc-card img{
+  width:100%;
+  height:auto;
+  aspect-ratio:1 / 1.414;
+  object-fit:contain;
+  padding:4px;
+ }
+ .doc-card a{
+  font-size:12px;
+  margin-top:10px;
+ }
+
  .site-footer{padding:20px 14px 15px}
- .footer-top{grid-template-columns:1fr;gap:15px}
+ .footer-top{
+  grid-template-columns:1fr;
+  gap:15px;
+ }
  .footer-bottom{font-size:8px}
 }
 @media(max-width:370px){
  .summary-grid{grid-template-columns:1fr}
  .info-grid{grid-template-columns:1fr}
- .documents{grid-template-columns:1fr}
 }
 @media print{
  body{background:#fff}
- .page{margin:0;max-width:none;box-shadow:none}
- .language-bar,.header-actions,.header-nav,.print-btn{display:none!important}
+ .page{
+  margin:0;
+  max-width:none;
+  box-shadow:none;
+ }
+ .header-actions,.header-nav,.print-btn{display:none!important}
  .site-header,.profile-card,.site-footer,.summary-card,.section-title{
   -webkit-print-color-adjust:exact;
   print-color-adjust:exact;
  }
  .section{break-inside:avoid}
+ .doc-card{
+  max-width:100%;
+  break-inside:avoid;
+ }
+ .doc-card img{
+  max-height:none;
+  object-fit:contain;
+ }
 }
 </style>
 </head>
@@ -573,7 +652,12 @@ html[dir="ltr"] .header-nav{direction:ltr}
 <body>
 <div class="page" id="page">
 
-
+<!-- DEMO NOTICE -->
+<div class="demo-strip"
+ data-en="DEMONSTRATION VERSION — NOT AN OFFICIAL VISA OR GOVERNMENT DOCUMENT"
+ data-ar="نسخة تجريبية — ليست تأشيرة رسمية أو وثيقة حكومية">
+نسخة تجريبية — ليست تأشيرة رسمية أو وثيقة حكومية
+</div>
 
 <!-- HEADER -->
 <header class="site-header">
@@ -633,7 +717,7 @@ html[dir="ltr"] .header-nav{direction:ltr}
   </div>
  </div>
 
- <!-- PROFILE CARD -->
+ <!-- PROFILE -->
  <section class="profile-card">
   <div class="avatar" id="avatar">
    <span id="avatarInitial">A</span>
@@ -666,28 +750,22 @@ html[dir="ltr"] .header-nav{direction:ltr}
   </div>
  </section>
 
- <!-- SUMMARY CARDS -->
+ <!-- SUMMARY -->
  <section class="summary-grid">
   <div class="summary-card">
-   <div class="summary-top">
-    <span class="summary-icon">▤</span>
-   </div>
+   <div class="summary-top"><span class="summary-icon">▤</span></div>
    <div class="summary-label" data-en="Visa Type" data-ar="نوع التأشيرة">نوع التأشيرة</div>
    <div class="summary-value" id="summaryVisa">--</div>
   </div>
 
   <div class="summary-card">
-   <div class="summary-top">
-    <span class="summary-icon">◎</span>
-   </div>
+   <div class="summary-top"><span class="summary-icon">◎</span></div>
    <div class="summary-label" data-en="Nationality" data-ar="الجنسية">الجنسية</div>
    <div class="summary-value" id="summaryNationality">--</div>
   </div>
 
   <div class="summary-card">
-   <div class="summary-top">
-    <span class="summary-icon">⌑</span>
-   </div>
+   <div class="summary-top"><span class="summary-icon">⌑</span></div>
    <div class="summary-label" data-en="Reference Number" data-ar="الرقم المرجعي">الرقم المرجعي</div>
    <div class="summary-value" id="summaryReference">--</div>
   </div>
@@ -699,6 +777,7 @@ html[dir="ltr"] .header-nav{direction:ltr}
    <h2 data-en="Visa Information" data-ar="معلومات التأشيرة">معلومات التأشيرة</h2>
    <small data-en="Visa overview" data-ar="ملخص التأشيرة">ملخص التأشيرة</small>
   </div>
+
   <div class="section-body">
    <div class="visa-overview">
 
@@ -714,9 +793,7 @@ html[dir="ltr"] .header-nav{direction:ltr}
 
     <div class="visa-box">
      <div class="label" data-en="Visa Purpose" data-ar="الغرض من التأشيرة">الغرض من التأشيرة</div>
-     <div class="value"
-      data-en="Work / Demonstration"
-      data-ar="عمل / عرض تجريبي">
+     <div class="value" data-en="Work / Demonstration" data-ar="عمل / عرض تجريبي">
       عمل / عرض تجريبي
      </div>
     </div>
@@ -813,7 +890,7 @@ html[dir="ltr"] .header-nav{direction:ltr}
  <section class="section" id="documents">
   <div class="section-title">
    <h2 data-en="Uploaded Documents" data-ar="المستندات المرفوعة">المستندات المرفوعة</h2>
-   <small data-en="Document previews" data-ar="معاينة المستندات">معاينة المستندات</small>
+   <small data-en="Large document previews" data-ar="معاينة المستندات بالحجم الكبير">معاينة المستندات بالحجم الكبير</small>
   </div>
 
   <div class="section-body">
@@ -860,7 +937,14 @@ html[dir="ltr"] .header-nav{direction:ltr}
   </div>
  </section>
 
-
+ <!-- DISCLAIMER -->
+ <div class="info-notice">
+  <strong data-en="Important Notice" data-ar="تنبيه مهم">تنبيه مهم</strong>
+  <span data-en="This is an independent demonstration page. It is not issued, verified or approved by the Government of Kuwait or its Embassy. It is not an official visa or travel authorization."
+   data-ar="هذه صفحة عرض تجريبية مستقلة. لم تصدر عن حكومة دولة الكويت أو سفارتها، ولا تمثل تأشيرة رسمية أو موافقة أو تصريح سفر.">
+   هذه صفحة عرض تجريبية مستقلة. لم تصدر عن حكومة دولة الكويت أو سفارتها، ولا تمثل تأشيرة رسمية أو موافقة أو تصريح سفر.
+  </span>
+ </div>
 
  <button class="print-btn" onclick="window.print()"
   data-en="Print Personal Information"
@@ -893,10 +977,10 @@ html[dir="ltr"] .header-nav{direction:ltr}
  </div>
 
  <div class="footer-bottom">
-  <span>© <span id="currentYear"></span> KUWAIT VISA </span>
+  <span>© <span id="currentYear"></span> KUWAIT VISA</span>
   <span class="footer-demo"
-   
-   data-ar="">
+   data-en="Independent demonstration — Not an official document"
+   data-ar="عرض تجريبي مستقل — ليس وثيقة رسمية">
    عرض تجريبي مستقل — ليس وثيقة رسمية
   </span>
  </div>
@@ -905,7 +989,6 @@ html[dir="ltr"] .header-nav{direction:ltr}
 </div>
 
 <script>
-/* Keep applicant data available when language changes */
 let applicantRecord = null;
 let currentLanguage = 'ar';
 
@@ -920,9 +1003,8 @@ function setText(id,value){
  el.textContent = clean;
 }
 
-/* LANGUAGE */
+/* LANGUAGE SWITCHER */
 function setLanguage(language){
-
  currentLanguage = language === 'en' ? 'en' : 'ar';
 
  document.documentElement.lang = currentLanguage;
@@ -942,14 +1024,17 @@ function setLanguage(language){
  renderDocuments();
 }
 
-/* PROFILE INITIAL */
-function updateAvatar(person){
+/* AVATAR */
+function getInitial(name){
+ if(!name || !String(name).trim())return 'A';
+ return String(name).trim().charAt(0).toUpperCase();
+}
 
+function updateAvatar(person){
  const avatar = document.getElementById('avatar');
  avatar.textContent = '';
 
  if(person.photo && String(person.photo).trim()){
-
   const img = document.createElement('img');
   img.src = String(person.photo).trim();
   img.alt = 'Applicant profile photo';
@@ -959,20 +1044,13 @@ function updateAvatar(person){
   };
 
   avatar.appendChild(img);
-
  }else{
   avatar.textContent = getInitial(person.name);
  }
 }
 
-function getInitial(name){
- if(!name || !String(name).trim())return 'A';
- return String(name).trim().charAt(0).toUpperCase();
-}
-
-/* DOCUMENT PREVIEWS */
+/* LARGE DOCUMENT PREVIEWS */
 function renderDocuments(){
-
  const area = document.getElementById('documentArea');
  const empty = document.getElementById('emptyDocs');
 
@@ -1002,7 +1080,6 @@ function renderDocuments(){
  let count = 0;
 
  docs.forEach(item=>{
-
   if(!item.url || !String(item.url).trim())return;
 
   const url = String(item.url).trim();
@@ -1025,8 +1102,8 @@ function renderDocuments(){
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.textContent = currentLanguage === 'ar'
-   ? 'عرض المستند ↗'
-   : 'View Document ↗';
+   ? 'عرض المستند بالحجم الكامل ↗'
+   : 'View Full Document ↗';
 
   card.appendChild(img);
   card.appendChild(link);
@@ -1046,7 +1123,6 @@ function renderDocuments(){
 
 /* LOAD PERSONAL RECORD */
 function loadRecord(person){
-
  applicantRecord = person;
 
  setText('fullName',person.name);
@@ -1069,7 +1145,7 @@ function loadRecord(person){
  setText('moiReference',person.moiReference);
  setText('summaryReference',person.moiReference);
 
- /* Optional additional fields, if index.html provides them */
+ /* Optional fields */
  setText('employerName',person.employer);
  setText('employerReference',person.employerReference);
  setText('employerPhone',person.employerPhone);
@@ -1079,50 +1155,8 @@ function loadRecord(person){
  renderDocuments();
 }
 
-/* INITIAL PAGE LOAD */
-document.addEventListener('DOMContentLoaded',function(){
-
- document.getElementById('currentYear').textContent =
-  new Date().getFullYear();
-
- /* Arabic is always the initial language */
- setLanguage('ar');
-
- try{
-
-  const raw = sessionStorage.getItem('personalRecord');
-
-  if(raw){
-
-   const person = JSON.parse(raw);
-
-   if(person && typeof person === 'object'){
-    loadRecord(person);
-   }else{
-    showMissingRecord();
-   }
-
-  }else{
-
-   const passport = new URLSearchParams(location.search).get('passport');
-
-   if(passport){
-    setText('passportDisplay',passport);
-   }
-
-   showMissingRecord();
-  }
-
- }catch(error){
-
-  console.error('Record loading error:',error);
-  showMissingRecord();
- }
-
-});
-
+/* NO RECORD MESSAGE */
 function showMissingRecord(){
-
  const message = document.createElement('div');
  message.className = 'info-notice';
  message.style.marginBottom = '18px';
@@ -1141,7 +1175,43 @@ function showMissingRecord(){
   ? 'لا توجد بيانات'
   : 'No data');
 }
-</script>
 
+/* INITIAL LOAD */
+document.addEventListener('DOMContentLoaded',function(){
+
+ document.getElementById('currentYear').textContent =
+  new Date().getFullYear();
+
+ /* Arabic is the default opening language */
+ setLanguage('ar');
+
+ try{
+  const raw = sessionStorage.getItem('personalRecord');
+
+  if(raw){
+   const person = JSON.parse(raw);
+
+   if(person && typeof person === 'object'){
+    loadRecord(person);
+   }else{
+    showMissingRecord();
+   }
+  }else{
+   const passport = new URLSearchParams(location.search).get('passport');
+
+   if(passport){
+    setText('passportDisplay',passport);
+   }
+
+   showMissingRecord();
+  }
+
+ }catch(error){
+  console.error('Record loading error:',error);
+  showMissingRecord();
+ }
+
+});
+</script>
 </body>
 </html>
