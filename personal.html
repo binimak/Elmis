@@ -1,32 +1,1147 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#153e70">
-<title>Personal Visa Details | Demonstration</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#e9edf3;font-family:Arial,Poppins,sans-serif;color:#40536c}.page{width:100%;max-width:1100px;margin:25px auto;background:#fff;box-shadow:0 5px 25px #0002;overflow:hidden;position:relative}.demo-banner{background:#fff2d7;color:#805500;text-align:center;padding:10px;font-size:11px;font-weight:800;letter-spacing:1.5px;border-bottom:1px solid #e8d5a8}.visa-header{min-height:205px;padding:25px 30px;display:grid;grid-template-columns:180px 1fr 150px;align-items:center;gap:20px;background:linear-gradient(110deg,#dce7f5,#fff 50%,#dce7f5);border-bottom:5px solid #173f70}.qr-demo{width:145px;height:145px;background:#fff;border:5px solid #e4edf8;display:flex;align-items:center;justify-content:center;text-align:center;color:#527ba9;font-size:12px;font-weight:700;padding:12px}.header-center{text-align:center;color:#244e80}.header-center h1{font-size:25px;margin:0 0 8px}.header-center h2{font-size:17px;margin:0}.header-center p{font-size:11px;letter-spacing:2px;margin-top:10px}.country-mark{text-align:center;color:#244e80;font-weight:800}.country-mark .flag{font-size:48px;display:block;margin-bottom:8px}.country-mark small{display:block;font-size:12px;line-height:1.8}.document-content{padding:22px 35px 30px}.demo-watermark{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%) rotate(-25deg);font-size:clamp(35px,8vw,85px);color:rgba(180,30,30,.08);font-weight:900;white-space:nowrap;pointer-events:none;z-index:2}.section-heading{display:flex;justify-content:space-between;align-items:center;color:#38679c;font-size:15px;font-weight:800;padding:8px 7px;border-bottom:2px solid #d8e0e9}.section-heading .arabic{font-size:16px;direction:rtl}.details-table{width:100%;border-collapse:collapse;margin-bottom:20px;position:relative;z-index:1}.details-table td{padding:9px 8px;border-bottom:2px solid #e0e0e0;background:#f0f0f0;font-size:13px;overflow-wrap:anywhere}.details-table tr:nth-child(even) td{background:#fafafa}.details-table td:first-child{width:30%;font-weight:600;color:#536781}.details-table td:nth-child(2){width:40%;text-align:center;color:#315b8d;font-weight:800}.details-table td:last-child{width:30%;text-align:right;direction:rtl;font-size:13px;font-weight:600;color:#536781}.value-sub{display:block;margin-top:5px;font-size:12px}.instructions{display:grid;grid-template-columns:1fr 130px 1fr;gap:15px;align-items:center;padding:25px 5px;border-top:2px solid #e0e0e0;border-bottom:5px solid #173f70}.instructions h3{font-size:14px;color:#536781;margin:0 0 10px}.instructions p{font-size:12px;line-height:1.8;margin:0}.instruction-mark{height:100px;border:1px dashed #91a8c1;display:grid;place-items:center;text-align:center;color:#527ba9;font-size:11px;padding:10px}.bottom-bar{padding:25px;display:flex;justify-content:space-between;background:#e9eff7;color:#315b8d;font-weight:800;font-size:13px}.notice{text-align:center;padding:14px;background:#fff2d7;color:#805500;font-size:11px;line-height:1.8}.person-photo{width:105px;height:125px;object-fit:cover;border:3px solid #dce7f5;border-radius:4px;display:block;margin:0 auto 8px}.document-preview{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0 20px}.document-preview a{display:block;text-align:center;color:#315b8d;font-size:11px;font-weight:700}.document-preview img{width:180px;height:130px;object-fit:contain;border:1px solid #d8e0e9;background:#f7f9fc;padding:4px;display:block;margin-bottom:6px}.not-found{margin:25px;padding:20px;background:#fff2d7;color:#805500;text-align:center;font-size:13px;line-height:1.8}.print-btn{display:block;margin:15px auto 25px;padding:11px 20px;border:0;border-radius:5px;background:#173f70;color:#fff;font-weight:700;cursor:pointer}@media(max-width:700px){.page{margin:0}.visa-header{grid-template-columns:85px 1fr 70px;gap:8px;padding:15px 10px;min-height:140px}.qr-demo{width:82px;height:82px;font-size:9px;padding:5px}.header-center h1{font-size:15px}.header-center h2{font-size:12px}.header-center p{font-size:8px}.country-mark .flag{font-size:30px}.country-mark small{font-size:9px}.document-content{padding:15px 9px}.section-heading{font-size:11px}.section-heading .arabic{font-size:12px}.details-table td{padding:8px 4px;font-size:10px}.details-table td:last-child{font-size:10px}.value-sub{font-size:9px}.instructions{grid-template-columns:1fr 65px 1fr;gap:6px}.instructions h3{font-size:10px}.instructions p{font-size:9px}.instruction-mark{height:70px;font-size:8px}.bottom-bar{padding:17px 10px;font-size:9px}.person-photo{width:75px;height:90px}.document-preview img{width:130px;height:100px}}@media print{body{background:#fff}.page{margin:0;box-shadow:none;max-width:none}.print-btn{display:none}}
-</style></head>
-<body><div class="page" id="page">
 
-<div class="visa-header"><div class="qr-demo">Embassy of The Federal Democracy<br>Republic of Ethiopia Kuwait <br></div><div class="header-center"><h1>تأشيرة إلكترونية</h1><h2>ELECTRONIC VISA</h2><p>PERSONAL VISA INFORMATION</p></div><div class="country-mark"><span class="flag">🇰🇼</span><small>دولة الكويت</small><small>State of Kuwait</small></div></div>
-<div class="demo-watermark"> </div><div class="document-content">
-<div class="section-heading"><span>Visa Details</span><span class="arabic">بيانات التأشيرة</span></div>
-<table class="details-table"><tr><td>Visa Number</td><td>DEMO-000000</td><td>رقم التأشيرة</td></tr><tr><td>Visa Type</td><td id="visaType">--</td><td>نوع التأشيرة</td></tr><tr><td>Visa Purpose</td><td>Work / Demonstration</td><td>الغرض</td></tr><tr><td>Date of Issue</td><td>--</td><td>تاريخ الإصدار</td></tr><tr><td>Date of Expiry</td><td>--</td><td>تاريخ الانتهاء</td></tr><tr><td>Place of Issue</td><td>--</td><td>مكان الإصدار</td></tr><tr><td>Destination</td><td id="destination">--</td><td>بلد الوجهة</td></tr></table>
-<div class="section-heading"><span>Visa Holder Details</span><span class="arabic">بيانات صاحب التأشيرة</span></div>
-<div id="photoArea"></div>
-<table class="details-table"><tr><td>Full Name</td><td id="fullName">NOT PROVIDED</td><td>الاسم الكامل</td></tr><tr><td>MOI Reference</td><td id="moiReference">--</td><td>مرجع وزارة الداخلية</td></tr><tr><td>Nationality</td><td id="nationality">--</td><td>الجنسية</td></tr><tr><td>Gender</td><td id="gender">--</td><td>الجنس</td></tr><tr><td>Occupation</td><td id="occupation">--</td><td>المهنة</td></tr><tr><td>Date of Birth</td><td id="dateOfBirth">--</td><td>تاريخ الميلاد</td></tr><tr><td>Age</td><td id="personAge">--</td><td>العمر</td></tr><tr><td>Passport No.</td><td id="passportDisplay">NOT PROVIDED</td><td>رقم جواز السفر</td></tr><tr><td>Place of Birth</td><td id="birthPlace">--</td><td>مكان الميلاد</td></tr><tr><td>ELMIS Number</td><td id="elmisNumber">--</td><td>رقم ELMIS</td></tr><tr><td>Mobile Number</td><td id="phoneNumber">--</td><td>رقم الهاتف</td></tr></table>
-<div class="section-heading"><span>Uploaded Documents</span><span class="arabic">المستندات المرفوعة</span></div><div class="document-preview" id="documentArea">No documents supplied</div>
-<div class="section-heading"><span>Employer / Family Details</span><span class="arabic">بيانات صاحب العمل/العائل</span></div><table class="details-table"><tr><td>Employer Name</td><td>NOT PROVIDED</td><td>اسم صاحب العمل</td></tr><tr><td>Employer Reference</td><td>--</td><td>مرجع صاحب العمل</td></tr><tr><td>Contact Number</td><td>--</td><td>رقم الهاتف</td></tr></table>
-<div class="instructions"><div><h3>Important Instructions</h3><p>This page is a demonstration layout only. It does not confirm visa approval, immigration status or government records.</p></div><div class="instruction-mark">DEMO<br>INFORMATION</div><div style="text-align:right;direction:rtl"><h3>تعليمات مهمة</h3><p>هذه نسخة تجريبية للعرض فقط وليست تأشيرة رسمية أو وثيقة صالحة للسفر.</p></div></div>
-</div><div class="bottom-bar"><span>DEMO DOCUMENT</span><span>PERSONAL INFORMATION</span></div><div class="notice">This page is an independent demonstration and is not issued, verified or approved by the State of Kuwait or any government authority.</div><button class="print-btn" onclick="window.print()">PRINT DEMO PAGE</button></div>
-<script>
-function setText(id,value){const el=document.getElementById(id);if(el)el.textContent=value&&String(value).trim()?String(value).trim():'--';}
-function addImage(container,url,label){if(!url||!String(url).trim())return;const a=document.createElement('a');a.href=String(url).trim();a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';const img=document.createElement('img');img.src=String(url).trim();img.alt=label;img.loading='lazy';img.onerror=()=>{img.alt='Image could not be loaded';img.style.display='none';};a.prepend(img);container.appendChild(a);}
-function loadRecord(person){
- setText('fullName',person.name);setText('gender',person.gender);setText('personAge',person.age);setText('dateOfBirth',person.dob);setText('passportDisplay',person.passport);setText('elmisNumber',person.elmis);setText('phoneNumber',person.phone);setText('birthPlace',person.birth);setText('visaType',person.visa);setText('destination',person.country);setText('nationality',person.nationality||'--');setText('occupation',person.occupation||'--');setText('moiReference',person.moiReference||'--');
- const photoArea=document.getElementById('photoArea');if(person.photo){const img=document.createElement('img');img.className='person-photo';img.src=String(person.photo).trim();img.alt='Profile photo';img.onerror=()=>img.style.display='none';photoArea.appendChild(img);}
- const docs=document.getElementById('documentArea');docs.textContent='';let count=0;if(person.doc){addImage(docs,person.doc,'Document 1');count++;}if(person.doc2&&String(person.doc2).trim()){addImage(docs,person.doc2,'Document 2');count++;}if(!count)docs.textContent='No documents supplied';
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#103b68">
+<title>لوحة معلومات التأشيرة | نسخة تجريبية</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#103b68;
+ --blue:#17649b;
+ --sky:#168fc1;
+ --light:#f3f7fc;
+ --border:#e3eaf2;
+ --text:#334b65;
+ --muted:#7c8da2;
+ --green:#16865d;
+ --shadow:0 8px 28px rgba(20,55,90,.08);
 }
-try{const raw=sessionStorage.getItem('personalRecord');if(raw){const person=JSON.parse(raw);loadRecord(person);}else{const p=new URLSearchParams(location.search).get('passport');if(p)setText('passportDisplay',p);document.getElementById('fullName').textContent='NO PERSONAL RECORD FOUND';const notice=document.createElement('div');notice.className='not-found';notice.textContent='No record data was received. Return to index.html and search using a matching Passport Number or ELMIS Number.';document.getElementById('page').prepend(notice);}}catch(e){document.getElementById('fullName').textContent='Unable to load record data.';}
-</script></body></html>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:#edf2f8;
+ color:var(--text);
+ font-family:'Noto Sans Arabic',Arial,sans-serif;
+ direction:rtl;
+ text-align:right;
+}
+button,a{font-family:inherit}
+button{cursor:pointer}
+.page{
+ width:100%;
+ max-width:1150px;
+ margin:22px auto;
+ background:#fff;
+ min-height:100vh;
+ box-shadow:0 8px 35px #173f7014;
+ overflow:hidden;
+ position:relative;
+}
+
+/* DEMO STRIP */
+.demo-strip{
+ background:#fff3d9;
+ color:#805500;
+ text-align:center;
+ padding:9px 15px;
+ font-size:11px;
+ font-weight:800;
+ line-height:1.8;
+ border-bottom:1px solid #ead8ad;
+}
+
+/* HEADER */
+.site-header{
+ background:linear-gradient(115deg,#0b3156,#124b7d 65%,#087da7);
+ color:white;
+ padding:20px 30px;
+}
+.header-main{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ min-width:0;
+}
+.brand-logo{
+ width:54px;
+ height:54px;
+ flex-shrink:0;
+ border:1px solid #ffffff55;
+ border-radius:15px;
+ background:#ffffff16;
+ display:grid;
+ place-items:center;
+ font-size:23px;
+ font-weight:800;
+ color:#fff;
+}
+.brand-name{
+ font-family:Poppins,'Noto Sans Arabic',sans-serif;
+ font-size:17px;
+ font-weight:800;
+ letter-spacing:.4px;
+}
+.brand-subtitle{
+ font-size:10px;
+ color:#c7dced;
+ margin-top:4px;
+}
+.header-actions{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+}
+.lang-btn,.header-print{
+ border:1px solid #ffffff55;
+ color:#fff;
+ background:#ffffff13;
+ border-radius:9px;
+ padding:9px 14px;
+ font-size:11px;
+ font-weight:700;
+}
+.lang-btn.active{
+ background:#fff;
+ color:var(--navy);
+}
+.header-print:hover,.lang-btn:hover{background:#ffffff27}
+.header-nav{
+ display:flex;
+ align-items:center;
+ gap:25px;
+ border-top:1px solid #ffffff25;
+ margin-top:20px;
+ padding-top:15px;
+ flex-wrap:wrap;
+}
+.header-nav a{
+ color:#e3edf7;
+ font-size:11px;
+ text-decoration:none;
+ font-weight:600;
+}
+.header-nav a:hover{color:#fff}
+
+/* MAIN */
+.main-content{
+ padding:27px 30px 35px;
+}
+.breadcrumb{
+ color:var(--muted);
+ font-size:11px;
+ margin-bottom:18px;
+}
+.page-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-start;
+ gap:15px;
+ margin-bottom:22px;
+}
+.page-heading h1{
+ color:#183e65;
+ font-size:25px;
+ margin:0 0 6px;
+}
+.page-heading p{
+ color:var(--muted);
+ font-size:12px;
+ margin:0;
+ line-height:1.8;
+}
+.demo-chip{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ padding:8px 13px;
+ border-radius:30px;
+ background:#e6f6ef;
+ color:#16734f;
+ font-size:10px;
+ font-weight:800;
+ white-space:nowrap;
+}
+.demo-dot{
+ width:8px;height:8px;
+ border-radius:50%;
+ background:#1b9b6a;
+}
+
+/* PROFILE */
+.profile-card{
+ display:grid;
+ grid-template-columns:105px 1fr auto;
+ align-items:center;
+ gap:20px;
+ padding:23px;
+ border-radius:16px;
+ background:linear-gradient(110deg,#103a63,#12699b);
+ color:#fff;
+ margin-bottom:22px;
+ box-shadow:0 8px 22px #103b6820;
+}
+.avatar{
+ width:100px;
+ height:110px;
+ border-radius:13px;
+ border:2px solid #ffffff80;
+ background:#ffffff18;
+ object-fit:cover;
+ display:grid;
+ place-items:center;
+ color:#fff;
+ font-size:36px;
+ font-weight:800;
+ overflow:hidden;
+}
+.avatar img{
+ width:100%;height:100%;
+ object-fit:cover;
+}
+.profile-name{
+ font-size:19px;
+ font-weight:800;
+ margin-bottom:6px;
+ overflow-wrap:anywhere;
+}
+.profile-caption{
+ font-size:11px;
+ color:#d5e6f5;
+}
+.profile-meta{
+ display:flex;
+ flex-wrap:wrap;
+ gap:17px;
+ margin-top:14px;
+ font-size:10px;
+ color:#e5eff8;
+}
+.profile-meta span{overflow-wrap:anywhere}
+.profile-tag{
+ align-self:start;
+ background:#ffffff19;
+ border:1px solid #ffffff55;
+ padding:8px 12px;
+ border-radius:8px;
+ font-size:10px;
+ font-weight:700;
+ white-space:nowrap;
+}
+
+/* SUMMARY CARDS */
+.summary-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:14px;
+ margin-bottom:25px;
+}
+.summary-card{
+ background:#fff;
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:17px;
+ box-shadow:var(--shadow);
+ min-width:0;
+}
+.summary-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+}
+.summary-icon{
+ width:36px;height:36px;
+ display:grid;
+ place-items:center;
+ background:#e9f3fb;
+ color:#17649b;
+ border-radius:10px;
+ font-size:17px;
+}
+.summary-label{
+ color:var(--muted);
+ font-size:10px;
+ margin-top:12px;
+}
+.summary-value{
+ color:#173e66;
+ font-size:14px;
+ font-weight:800;
+ margin-top:5px;
+ overflow-wrap:anywhere;
+}
+
+/* SECTIONS */
+.section{
+ background:#fff;
+ border:1px solid var(--border);
+ border-radius:14px;
+ margin-bottom:20px;
+ overflow:hidden;
+ box-shadow:var(--shadow);
+}
+.section-title{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:15px 18px;
+ background:#f8fafd;
+ border-bottom:1px solid var(--border);
+}
+.section-title h2{
+ font-size:14px;
+ color:#214d78;
+ margin:0;
+}
+.section-title small{
+ color:#8494a8;
+ font-size:11px;
+}
+.section-body{padding:18px}
+
+/* INFORMATION GRID */
+.info-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.info-item{
+ background:#f8fafd;
+ border:1px solid #e9eef5;
+ border-radius:10px;
+ padding:12px 14px;
+ min-width:0;
+}
+.info-label{
+ color:#8493a6;
+ font-size:10px;
+ margin-bottom:7px;
+}
+.info-value{
+ color:#284b70;
+ font-size:12px;
+ font-weight:800;
+ overflow-wrap:anywhere;
+ direction:auto;
+ unicode-bidi:plaintext;
+}
+.info-value.ltr{
+ direction:ltr;
+ text-align:right;
+ unicode-bidi:plaintext;
+}
+
+/* VISA BANNER */
+.visa-overview{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.visa-box{
+ background:#f5f9fd;
+ border:1px solid #e3ebf4;
+ padding:16px;
+ border-radius:11px;
+}
+.visa-box .label{
+ color:#8090a4;
+ font-size:10px;
+}
+.visa-box .value{
+ color:#1b4f7d;
+ font-weight:800;
+ font-size:14px;
+ margin-top:7px;
+ overflow-wrap:anywhere;
+}
+
+/* DOCUMENTS */
+.documents{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+.doc-card{
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:12px;
+ background:#fbfcfe;
+ text-align:center;
+ min-width:0;
+}
+.doc-card img{
+ width:100%;
+ height:170px;
+ object-fit:contain;
+ background:#f1f5fa;
+ border:1px solid #e5ebf2;
+ border-radius:8px;
+}
+.doc-card a{
+ display:block;
+ text-decoration:none;
+ color:#17649b;
+ font-size:11px;
+ font-weight:800;
+ margin-top:10px;
+ overflow-wrap:anywhere;
+}
+.empty-docs{
+ text-align:center;
+ padding:25px;
+ background:#f8fafd;
+ border:1px dashed #ccd8e5;
+ border-radius:11px;
+ color:#8493a6;
+ font-size:12px;
+ line-height:2;
+}
+
+/* NOTICE */
+.info-notice{
+ padding:16px;
+ border-radius:11px;
+ background:#fff7e8;
+ border:1px solid #f0dfbb;
+ color:#795b22;
+ font-size:11px;
+ line-height:2;
+}
+.info-notice strong{display:block;margin-bottom:5px}
+
+/* FOOTER */
+.site-footer{
+ background:#102f50;
+ color:#e4edf6;
+ padding:25px 30px 18px;
+}
+.footer-top{
+ display:grid;
+ grid-template-columns:1.4fr 1fr;
+ gap:25px;
+ padding-bottom:20px;
+ border-bottom:1px solid #ffffff25;
+}
+.footer-brand{
+ font-family:Poppins,'Noto Sans Arabic',sans-serif;
+ font-weight:800;
+ font-size:15px;
+}
+.footer-description{
+ color:#c1d2e2;
+ font-size:10px;
+ line-height:2;
+ margin-top:8px;
+ max-width:480px;
+}
+.footer-links{
+ display:flex;
+ flex-direction:column;
+ gap:9px;
+}
+.footer-links a{
+ color:#d4e1ed;
+ text-decoration:none;
+ font-size:10px;
+}
+.footer-bottom{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:10px;
+ padding-top:15px;
+ color:#a9bfd3;
+ font-size:9px;
+}
+.footer-demo{
+ color:#f2d28e;
+ font-weight:800;
+}
+.print-btn{
+ display:block;
+ margin:20px auto;
+ padding:12px 24px;
+ background:#173f70;
+ color:#fff;
+ border:0;
+ border-radius:9px;
+ font-weight:800;
+ font-size:12px;
+}
+.print-btn:hover{background:#0b3156}
+
+/* LANGUAGE */
+html[dir="ltr"] body{
+ direction:ltr;
+ text-align:left;
+ font-family:Poppins,Arial,sans-serif;
+}
+html[dir="ltr"] .profile-meta{direction:ltr}
+html[dir="ltr"] .info-value.ltr{text-align:left}
+html[dir="ltr"] .footer-bottom{direction:ltr}
+html[dir="ltr"] .info-value{direction:auto}
+html[dir="ltr"] .header-nav{direction:ltr}
+
+/* MOBILE */
+@media(max-width:700px){
+ .page{margin:0}
+ .site-header{padding:16px 14px}
+ .header-main{align-items:flex-start;flex-wrap:wrap}
+ .brand-logo{width:44px;height:44px;font-size:19px}
+ .brand-name{font-size:13px}
+ .brand-subtitle{font-size:9px}
+ .header-actions{gap:5px}
+ .lang-btn,.header-print{padding:8px 10px;font-size:10px}
+ .header-nav{gap:17px;margin-top:15px;padding-top:12px}
+ .header-nav a{font-size:10px}
+ .main-content{padding:20px 12px 25px}
+ .page-heading h1{font-size:19px}
+ .page-heading p{font-size:10px}
+ .page-heading{flex-wrap:wrap}
+ .demo-chip{font-size:9px}
+ .profile-card{
+  grid-template-columns:72px 1fr;
+  gap:12px;
+  padding:15px;
+  border-radius:13px;
+ }
+ .avatar{width:70px;height:82px;font-size:27px}
+ .profile-name{font-size:14px}
+ .profile-caption{font-size:9px}
+ .profile-meta{font-size:9px;gap:8px;margin-top:10px}
+ .profile-tag{grid-column:1/-1;justify-self:start}
+ .summary-grid{gap:8px}
+ .summary-card{padding:11px 9px;border-radius:10px}
+ .summary-icon{width:29px;height:29px;font-size:14px}
+ .summary-label{font-size:9px}
+ .summary-value{font-size:11px}
+ .section-title{padding:12px}
+ .section-title h2{font-size:12px}
+ .section-title small{font-size:9px}
+ .section-body{padding:12px}
+ .info-grid{gap:8px}
+ .info-item{padding:10px}
+ .info-label{font-size:9px}
+ .info-value{font-size:10px}
+ .visa-overview{gap:8px}
+ .visa-box{padding:12px}
+ .visa-box .label{font-size:9px}
+ .visa-box .value{font-size:11px}
+ .documents{gap:9px}
+ .doc-card{padding:8px}
+ .doc-card img{height:115px}
+ .doc-card a{font-size:9px}
+ .site-footer{padding:20px 14px 15px}
+ .footer-top{grid-template-columns:1fr;gap:15px}
+ .footer-bottom{font-size:8px}
+}
+@media(max-width:370px){
+ .summary-grid{grid-template-columns:1fr}
+ .info-grid{grid-template-columns:1fr}
+ .documents{grid-template-columns:1fr}
+}
+@media print{
+ body{background:#fff}
+ .page{margin:0;max-width:none;box-shadow:none}
+ .language-bar,.header-actions,.header-nav,.print-btn{display:none!important}
+ .site-header,.profile-card,.site-footer,.summary-card,.section-title{
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+ }
+ .section{break-inside:avoid}
+}
+</style>
+</head>
+
+<body>
+<div class="page" id="page">
+
+
+
+<!-- HEADER -->
+<header class="site-header">
+ <div class="header-main">
+
+  <div class="brand">
+   <div class="brand-logo">KV</div>
+   <div>
+    <div class="brand-name">KUWAIT VISA</div>
+    <div class="brand-subtitle"
+     data-en="PERSONAL INFORMATION DASHBOARD"
+     data-ar="لوحة المعلومات الشخصية">
+     لوحة المعلومات الشخصية
+    </div>
+   </div>
+  </div>
+
+  <div class="header-actions">
+   <button class="lang-btn active" id="arabicBtn" onclick="setLanguage('ar')">العربية</button>
+   <button class="lang-btn" id="englishBtn" onclick="setLanguage('en')">English</button>
+   <button class="header-print" onclick="window.print()"
+    data-en="Print" data-ar="طباعة">طباعة</button>
+  </div>
+ </div>
+
+ <nav class="header-nav">
+  <a href="#overview" data-en="Overview" data-ar="الرئيسية">الرئيسية</a>
+  <a href="#visa" data-en="Visa Details" data-ar="بيانات التأشيرة">بيانات التأشيرة</a>
+  <a href="#applicant" data-en="Applicant" data-ar="معلومات المتقدم">معلومات المتقدم</a>
+  <a href="#documents" data-en="Documents" data-ar="المستندات">المستندات</a>
+  <a href="#footer" data-en="About" data-ar="حول الصفحة">حول الصفحة</a>
+ </nav>
+</header>
+
+<!-- MAIN -->
+<main class="main-content">
+
+ <div class="breadcrumb"
+  data-en="Home / Personal Dashboard / Visa Information"
+  data-ar="الرئيسية / لوحة المعلومات الشخصية / معلومات التأشيرة">
+الرئيسية / لوحة المعلومات الشخصية / معلومات التأشيرة
+ </div>
+
+ <div class="page-heading" id="overview">
+  <div>
+   <h1 data-en="Personal Visa Dashboard" data-ar="لوحة معلومات التأشيرة الشخصية">
+    لوحة معلومات التأشيرة الشخصية
+   </h1>
+   <p data-en="Applicant information and demonstration visa record overview."
+      data-ar="عرض المعلومات الشخصية للمتقدم وملخص سجل التأشيرة التجريبي.">
+    عرض المعلومات الشخصية للمتقدم وملخص سجل التأشيرة التجريبي.
+   </p>
+  </div>
+  <div class="demo-chip">
+   <span class="demo-dot"></span>
+   <span data-en="DEMONSTRATION RECORD" data-ar="سجل تجريبي">سجل تجريبي</span>
+  </div>
+ </div>
+
+ <!-- PROFILE CARD -->
+ <section class="profile-card">
+  <div class="avatar" id="avatar">
+   <span id="avatarInitial">A</span>
+  </div>
+
+  <div>
+   <div class="profile-name" id="profileName">غير متوفر</div>
+   <div class="profile-caption"
+    data-en="Applicant Personal Profile"
+    data-ar="الملف الشخصي لمقدم الطلب">
+    الملف الشخصي لمقدم الطلب
+   </div>
+
+   <div class="profile-meta">
+    <span>
+     <span data-en="Passport No." data-ar="رقم جواز السفر">رقم جواز السفر</span>:
+     <b id="profilePassport" dir="ltr">--</b>
+    </span>
+    <span>
+     <span data-en="Nationality" data-ar="الجنسية">الجنسية</span>:
+     <b id="profileNationality">--</b>
+    </span>
+   </div>
+  </div>
+
+  <div class="profile-tag"
+   data-en="DEMO PROFILE"
+   data-ar="ملف تجريبي">
+   ملف تجريبي
+  </div>
+ </section>
+
+ <!-- SUMMARY CARDS -->
+ <section class="summary-grid">
+  <div class="summary-card">
+   <div class="summary-top">
+    <span class="summary-icon">▤</span>
+   </div>
+   <div class="summary-label" data-en="Visa Type" data-ar="نوع التأشيرة">نوع التأشيرة</div>
+   <div class="summary-value" id="summaryVisa">--</div>
+  </div>
+
+  <div class="summary-card">
+   <div class="summary-top">
+    <span class="summary-icon">◎</span>
+   </div>
+   <div class="summary-label" data-en="Nationality" data-ar="الجنسية">الجنسية</div>
+   <div class="summary-value" id="summaryNationality">--</div>
+  </div>
+
+  <div class="summary-card">
+   <div class="summary-top">
+    <span class="summary-icon">⌑</span>
+   </div>
+   <div class="summary-label" data-en="Reference Number" data-ar="الرقم المرجعي">الرقم المرجعي</div>
+   <div class="summary-value" id="summaryReference">--</div>
+  </div>
+ </section>
+
+ <!-- VISA INFORMATION -->
+ <section class="section" id="visa">
+  <div class="section-title">
+   <h2 data-en="Visa Information" data-ar="معلومات التأشيرة">معلومات التأشيرة</h2>
+   <small data-en="Visa overview" data-ar="ملخص التأشيرة">ملخص التأشيرة</small>
+  </div>
+  <div class="section-body">
+   <div class="visa-overview">
+
+    <div class="visa-box">
+     <div class="label" data-en="Visa Number" data-ar="رقم التأشيرة">رقم التأشيرة</div>
+     <div class="value" dir="ltr">DEMO-000000</div>
+    </div>
+
+    <div class="visa-box">
+     <div class="label" data-en="Visa Type" data-ar="نوع التأشيرة">نوع التأشيرة</div>
+     <div class="value" id="visaType">--</div>
+    </div>
+
+    <div class="visa-box">
+     <div class="label" data-en="Visa Purpose" data-ar="الغرض من التأشيرة">الغرض من التأشيرة</div>
+     <div class="value"
+      data-en="Work / Demonstration"
+      data-ar="عمل / عرض تجريبي">
+      عمل / عرض تجريبي
+     </div>
+    </div>
+
+    <div class="visa-box">
+     <div class="label" data-en="Destination Country" data-ar="بلد الوجهة">بلد الوجهة</div>
+     <div class="value" id="destination">--</div>
+    </div>
+
+    <div class="visa-box">
+     <div class="label" data-en="Date of Issue" data-ar="تاريخ الإصدار">تاريخ الإصدار</div>
+     <div class="value">--</div>
+    </div>
+
+    <div class="visa-box">
+     <div class="label" data-en="Date of Expiry" data-ar="تاريخ الانتهاء">تاريخ الانتهاء</div>
+     <div class="value">--</div>
+    </div>
+
+   </div>
+  </div>
+ </section>
+
+ <!-- APPLICANT INFORMATION -->
+ <section class="section" id="applicant">
+  <div class="section-title">
+   <h2 data-en="Applicant Information" data-ar="بيانات مقدم الطلب">بيانات مقدم الطلب</h2>
+   <small data-en="Personal details" data-ar="المعلومات الشخصية">المعلومات الشخصية</small>
+  </div>
+
+  <div class="section-body">
+   <div class="info-grid">
+
+    <div class="info-item">
+     <div class="info-label" data-en="Full Name" data-ar="الاسم الكامل">الاسم الكامل</div>
+     <div class="info-value" id="fullName">غير متوفر</div>
+    </div>
+
+    <div class="info-item">
+     <div class="info-label" data-en="Nationality" data-ar="الجنسية">الجنسية</div>
+     <div class="info-value" id="nationality">--</div>
+    </div>
+
+    <div class="info-item">
+     <div class="info-label" data-en="Gender" data-ar="الجنس">الجنس</div>
+     <div class="info-value" id="gender">--</div>
+    </div>
+
+    <div class="info-item">
+     <div class="info-label" data-en="Occupation" data-ar="المهنة">المهنة</div>
+     <div class="info-value" id="occupation">--</div>
+    </div>
+
+    <div class="info-item">
+     <div class="info-label" data-en="Date of Birth" data-ar="تاريخ الميلاد">تاريخ الميلاد</div>
+     <div class="info-value" id="dateOfBirth">--</div>
+    </div>
+
+    <div class="info-item">
+     <div class="info-label" data-en="Age" data-ar="العمر">العمر</div>
+     <div class="info-value" id="personAge">--</div>
+    </div>
+
+    <div class="info-item">
+     <div class="info-label" data-en="Passport Number" data-ar="رقم جواز السفر">رقم جواز السفر</div>
+     <div class="info-value ltr" id="passportDisplay">--</div>
+    </div>
+
+    <div class="info-item">
+     <div class="info-label" data-en="Place of Birth" data-ar="مكان الميلاد">مكان الميلاد</div>
+     <div class="info-value" id="birthPlace">--</div>
+    </div>
+
+    <div class="info-item">
+     <div class="info-label" data-en="ELMIS Number" data-ar="رقم ELMIS">رقم ELMIS</div>
+     <div class="info-value ltr" id="elmisNumber">--</div>
+    </div>
+
+    <div class="info-item">
+     <div class="info-label" data-en="Mobile Number" data-ar="رقم الهاتف">رقم الهاتف</div>
+     <div class="info-value ltr" id="phoneNumber">--</div>
+    </div>
+
+    <div class="info-item">
+     <div class="info-label" data-en="MOI Reference" data-ar="مرجع وزارة الداخلية">مرجع وزارة الداخلية</div>
+     <div class="info-value ltr" id="moiReference">--</div>
+    </div>
+
+   </div>
+  </div>
+ </section>
+
+ <!-- DOCUMENTS -->
+ <section class="section" id="documents">
+  <div class="section-title">
+   <h2 data-en="Uploaded Documents" data-ar="المستندات المرفوعة">المستندات المرفوعة</h2>
+   <small data-en="Document previews" data-ar="معاينة المستندات">معاينة المستندات</small>
+  </div>
+
+  <div class="section-body">
+   <div class="documents" id="documentArea"></div>
+   <div class="empty-docs" id="emptyDocs" hidden>
+    لا توجد مستندات مرفقة
+   </div>
+  </div>
+ </section>
+
+ <!-- EMPLOYER INFORMATION -->
+ <section class="section">
+  <div class="section-title">
+   <h2 data-en="Employer / Family Information" data-ar="بيانات صاحب العمل / العائل">
+    بيانات صاحب العمل / العائل
+   </h2>
+   <small data-en="Additional information" data-ar="معلومات إضافية">معلومات إضافية</small>
+  </div>
+
+  <div class="section-body">
+   <div class="info-grid">
+
+    <div class="info-item">
+     <div class="info-label" data-en="Employer Name" data-ar="اسم صاحب العمل">اسم صاحب العمل</div>
+     <div class="info-value" id="employerName">غير متوفر</div>
+    </div>
+
+    <div class="info-item">
+     <div class="info-label" data-en="Employer Reference" data-ar="مرجع صاحب العمل">مرجع صاحب العمل</div>
+     <div class="info-value" id="employerReference">--</div>
+    </div>
+
+    <div class="info-item">
+     <div class="info-label" data-en="Contact Number" data-ar="رقم الاتصال">رقم الاتصال</div>
+     <div class="info-value ltr" id="employerPhone">--</div>
+    </div>
+
+    <div class="info-item">
+     <div class="info-label" data-en="Additional Notes" data-ar="ملاحظات إضافية">ملاحظات إضافية</div>
+     <div class="info-value" id="additionalNotes">--</div>
+    </div>
+
+   </div>
+  </div>
+ </section>
+
+
+
+ <button class="print-btn" onclick="window.print()"
+  data-en="Print Personal Information"
+  data-ar="طباعة المعلومات الشخصية">
+  طباعة المعلومات الشخصية
+ </button>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer" id="footer">
+ <div class="footer-top">
+
+  <div>
+   <div class="footer-brand">KUWAIT VISA | DEMO</div>
+   <div class="footer-description"
+    data-en="Independent personal information demonstration page. This interface is designed for demonstration and layout purposes only."
+    data-ar="صفحة عرض مستقلة للمعلومات الشخصية. تم تصميم هذه الواجهة لأغراض العرض والتوضيح فقط.">
+    صفحة عرض مستقلة للمعلومات الشخصية. تم تصميم هذه الواجهة لأغراض العرض والتوضيح فقط.
+   </div>
+  </div>
+
+  <div class="footer-links">
+   <a href="#overview" data-en="Personal Dashboard" data-ar="لوحة المعلومات الشخصية">لوحة المعلومات الشخصية</a>
+   <a href="#visa" data-en="Visa Information" data-ar="معلومات التأشيرة">معلومات التأشيرة</a>
+   <a href="#applicant" data-en="Applicant Details" data-ar="بيانات مقدم الطلب">بيانات مقدم الطلب</a>
+   <a href="#documents" data-en="Uploaded Documents" data-ar="المستندات المرفوعة">المستندات المرفوعة</a>
+  </div>
+
+ </div>
+
+ <div class="footer-bottom">
+  <span>© <span id="currentYear"></span> KUWAIT VISA </span>
+  <span class="footer-demo"
+   
+   data-ar="">
+   عرض تجريبي مستقل — ليس وثيقة رسمية
+  </span>
+ </div>
+</footer>
+
+</div>
+
+<script>
+/* Keep applicant data available when language changes */
+let applicantRecord = null;
+let currentLanguage = 'ar';
+
+function setText(id,value){
+ const el = document.getElementById(id);
+ if(!el)return;
+
+ const clean = value !== undefined && value !== null && String(value).trim()
+  ? String(value).trim()
+  : '--';
+
+ el.textContent = clean;
+}
+
+/* LANGUAGE */
+function setLanguage(language){
+
+ currentLanguage = language === 'en' ? 'en' : 'ar';
+
+ document.documentElement.lang = currentLanguage;
+ document.documentElement.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
+
+ document.querySelectorAll('[data-en][data-ar]').forEach(el=>{
+  el.textContent = el.getAttribute('data-' + currentLanguage);
+ });
+
+ document.getElementById('arabicBtn').classList.toggle('active',currentLanguage === 'ar');
+ document.getElementById('englishBtn').classList.toggle('active',currentLanguage === 'en');
+
+ document.title = currentLanguage === 'ar'
+  ? 'لوحة معلومات التأشيرة | نسخة تجريبية'
+  : 'Personal Visa Dashboard | Demonstration';
+
+ renderDocuments();
+}
+
+/* PROFILE INITIAL */
+function updateAvatar(person){
+
+ const avatar = document.getElementById('avatar');
+ avatar.textContent = '';
+
+ if(person.photo && String(person.photo).trim()){
+
+  const img = document.createElement('img');
+  img.src = String(person.photo).trim();
+  img.alt = 'Applicant profile photo';
+
+  img.onerror = function(){
+   avatar.textContent = getInitial(person.name);
+  };
+
+  avatar.appendChild(img);
+
+ }else{
+  avatar.textContent = getInitial(person.name);
+ }
+}
+
+function getInitial(name){
+ if(!name || !String(name).trim())return 'A';
+ return String(name).trim().charAt(0).toUpperCase();
+}
+
+/* DOCUMENT PREVIEWS */
+function renderDocuments(){
+
+ const area = document.getElementById('documentArea');
+ const empty = document.getElementById('emptyDocs');
+
+ area.textContent = '';
+
+ if(!applicantRecord){
+  empty.hidden = false;
+  empty.textContent = currentLanguage === 'ar'
+   ? 'لا توجد مستندات مرفقة'
+   : 'No documents supplied';
+  return;
+ }
+
+ const docs = [
+  {
+   url:applicantRecord.doc,
+   ar:'المستند الأول',
+   en:'Document 1'
+  },
+  {
+   url:applicantRecord.doc2,
+   ar:'المستند الثاني',
+   en:'Document 2'
+  }
+ ];
+
+ let count = 0;
+
+ docs.forEach(item=>{
+
+  if(!item.url || !String(item.url).trim())return;
+
+  const url = String(item.url).trim();
+  const label = currentLanguage === 'ar' ? item.ar : item.en;
+
+  const card = document.createElement('div');
+  card.className = 'doc-card';
+
+  const img = document.createElement('img');
+  img.src = url;
+  img.alt = label;
+  img.loading = 'lazy';
+
+  img.onerror = function(){
+   img.style.display = 'none';
+  };
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = currentLanguage === 'ar'
+   ? 'عرض المستند ↗'
+   : 'View Document ↗';
+
+  card.appendChild(img);
+  card.appendChild(link);
+  area.appendChild(card);
+
+  count++;
+ });
+
+ empty.hidden = count !== 0;
+
+ if(!count){
+  empty.textContent = currentLanguage === 'ar'
+   ? 'لا توجد مستندات مرفقة'
+   : 'No documents supplied';
+ }
+}
+
+/* LOAD PERSONAL RECORD */
+function loadRecord(person){
+
+ applicantRecord = person;
+
+ setText('fullName',person.name);
+ setText('profileName',person.name);
+ setText('gender',person.gender);
+ setText('personAge',person.age);
+ setText('dateOfBirth',person.dob);
+ setText('passportDisplay',person.passport);
+ setText('profilePassport',person.passport);
+ setText('elmisNumber',person.elmis);
+ setText('phoneNumber',person.phone);
+ setText('birthPlace',person.birth);
+ setText('visaType',person.visa);
+ setText('summaryVisa',person.visa);
+ setText('destination',person.country);
+ setText('nationality',person.nationality);
+ setText('profileNationality',person.nationality);
+ setText('summaryNationality',person.nationality);
+ setText('occupation',person.occupation);
+ setText('moiReference',person.moiReference);
+ setText('summaryReference',person.moiReference);
+
+ /* Optional additional fields, if index.html provides them */
+ setText('employerName',person.employer);
+ setText('employerReference',person.employerReference);
+ setText('employerPhone',person.employerPhone);
+ setText('additionalNotes',person.notes);
+
+ updateAvatar(person);
+ renderDocuments();
+}
+
+/* INITIAL PAGE LOAD */
+document.addEventListener('DOMContentLoaded',function(){
+
+ document.getElementById('currentYear').textContent =
+  new Date().getFullYear();
+
+ /* Arabic is always the initial language */
+ setLanguage('ar');
+
+ try{
+
+  const raw = sessionStorage.getItem('personalRecord');
+
+  if(raw){
+
+   const person = JSON.parse(raw);
+
+   if(person && typeof person === 'object'){
+    loadRecord(person);
+   }else{
+    showMissingRecord();
+   }
+
+  }else{
+
+   const passport = new URLSearchParams(location.search).get('passport');
+
+   if(passport){
+    setText('passportDisplay',passport);
+   }
+
+   showMissingRecord();
+  }
+
+ }catch(error){
+
+  console.error('Record loading error:',error);
+  showMissingRecord();
+ }
+
+});
+
+function showMissingRecord(){
+
+ const message = document.createElement('div');
+ message.className = 'info-notice';
+ message.style.marginBottom = '18px';
+
+ message.textContent = currentLanguage === 'ar'
+  ? 'لم يتم العثور على بيانات السجل. يرجى العودة إلى صفحة index.html وإرسال بيانات مطابقة.'
+  : 'No personal record was found. Return to index.html and submit a matching record.';
+
+ document.querySelector('.main-content').prepend(message);
+
+ setText('fullName',currentLanguage === 'ar'
+  ? 'لم يتم العثور على بيانات'
+  : 'No record found');
+
+ setText('profileName',currentLanguage === 'ar'
+  ? 'لا توجد بيانات'
+  : 'No data');
+}
+</script>
+
+</body>
+</html>
