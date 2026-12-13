@@ -1533,90 +1533,503 @@ function findPersonByCode(rawCode) {
     const elmisNum = sanitizeAlphanumeric(String(item.elmis || "").replace(/^ELMIS-/i, ""));
     if (code === passport || code === elmisClean || code === elmisNum) {
       return { code: key, person: item };
+
+const navLinks = document.getElementById("navlinks");
+const menuToggle = document.getElementById("menuToggle");
+const apptModal = document.getElementById("apptModal");
+
+// Navigation
+menuToggle?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  navLinks?.classList.toggle("open");
+});
+
+navLinks?.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => navLinks.classList.remove("open"));
+});
+
+document.addEventListener("click", (e) => {
+  if (
+    navLinks &&
+    menuToggle &&
+    !navLinks.contains(e.target) &&
+    !menuToggle.contains(e.target)
+  ) {
+    navLinks.classList.remove("open");
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    navLinks?.classList.remove("open");
+    apptModal?.classList.remove("open");
+  }
+});
+
+// Office status
+function updateOfficeStatus() {
+  const badge = document.getElementById("officeStatusBadge");
+  if (!badge) return;
+
+  const now = new Date();
+
+  const eatParts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Africa/Addis_Ababa",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  }).formatToParts(now);
+
+  const weekday = eatParts.find(p => p.type === "weekday")?.value || "";
+  const hour = parseInt(
+    eatParts.find(p => p.type === "hour")?.value || "0",
+    10
+  );
+  const minute = parseInt(
+    eatParts.find(p => p.type === "minute")?.value || "0",
+    10
+  );
+
+  const totalMinutes = hour * 60 + minute;
+  const workDays = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+
+  const isOpen =
+    workDays.includes(weekday) &&
+    totalMinutes >= 9 * 60 &&
+    totalMinutes < 15 * 60;
+
+  badge.classList.remove("open", "closed");
+
+  if (isOpen) {
+    badge.classList.add("open");
+    badge.textContent = "🟢 አሁን ክፍት ነው (ቆንስላ)";
+  } else {
+    badge.classList.add("closed");
+    badge.textContent = "🔴 ከስራ ሰዓት ውጭ";
+  }
+}
+
+updateOfficeStatus();
+setInterval(updateOfficeStatus, 60000);
+
+// Service filters
+const filterButtons = document.querySelectorAll(".filter-btn");
+const serviceCards = document.querySelectorAll(".service");
+const serviceSearch = document.getElementById("serviceSearch");
+const noServicesMsg = document.getElementById("noServicesMsg");
+
+let activeFilter = "all";
+
+function applyServiceFilters() {
+  const query = (serviceSearch?.value || "").trim().toLowerCase();
+  let visibleCount = 0;
+
+  serviceCards.forEach(card => {
+    const cat = card.getAttribute("data-category");
+    const text = card.textContent.toLowerCase();
+
+    const show =
+      (activeFilter === "all" || cat === activeFilter) &&
+      (!query || text.includes(query));
+
+    card.classList.toggle("hidden", !show);
+
+    if (show) visibleCount++;
+  });
+
+  if (noServicesMsg) {
+    noServicesMsg.classList.toggle("show", visibleCount === 0);
+  }
+}
+
+filterButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    filterButtons.forEach(b => b.classList.remove("active"));
+
+    btn.classList.add("active");
+    activeFilter = btn.getAttribute("data-filter");
+
+    applyServiceFilters();
+  });
+});
+
+serviceSearch?.addEventListener("input", applyServiceFilters);
+
+// Personal records
+const personalRecords = {
+  "123477": {
+    name: "M/rs Kalkidan Dorsiso Wakayo",
+    gender: "Female",
+    age: "29",
+    dob: "30/09/1990",
+    elmis: "ELMIS-289148",
+    passport: "E00963737",
+    phone: "private",
+    birth: "Ethiopia",
+    visa: "Work Visa",
+    country: "Kuwait 🇰🇼",
+    photo: "https://res.cloudinary.com/dwclusteb/image/upload/v1796763746/IMG_20261209_000127_084_zmdrwf.jpg",
+    doc: "https://res.cloudinary.com/dwclusteb/image/upload/v1796796251/Screenshot_20261209_090344_Chrome_eylsoh.jpg",
+    doc2: ""
+  },
+
+  "2": {
+    name: "Chaltu Anato Beno",
+    gender: "Female",
+    age: "30",
+    dob: "01/01/1996",
+    elmis: "ELMIS-289150",
+    passport: "EQ2234564",
+    phone: "private",
+    birth: "Ethiopia",
+    visa: "Work Visa",
+    country: "Kuwait 🇰🇼",
+    photo: "",
+    doc: "",
+    doc2: ""
+  },
+
+  "E00734290": {
+    name: "Mr Melaku Meremro Hoshe",
+    gender: "Male",
+    age: "27",
+    dob: "12/05/1977",
+    elmis: "ELMIS-145413",
+    passport: "E00734290",
+    phone: "+251 91 171 1578",
+    birth: "Ethiopia",
+    visa: "Work Visa",
+    country: "Kuwait 🇰🇼",
+    photo: "https://res.cloudinary.com/dwclusteb/image/upload/v1797056913/IMG-20261123-WA0013_mh1yh5.jpg",
+    doc: "https://res.cloudinary.com/dwclusteb/image/upload/v1797059166/Screenshot_20261212_100459_Chrome_wbnx72.jpg",
+    doc2: ""
+  },
+
+  "EQ2834086": {
+    name: "Mrs Hayat Nasir Aselet",
+    gender: "Female",
+    age: "27",
+    nationality: "Ethiopia",
+    dob: "22/AUG/98",
+    elmis: "ELMIS-259508",
+    passport: "EQ2834086",
+    Occupation: "cleaning",
+    phone: "+251 95530 9003",
+    birth: "Ethiopia",
+    visa: "Work Visa",
+    country: "Kuwait 🇰🇼",
+    photo: "https://res.cloudinary.com/dwclusteb/image/upload/v1797154982/IMG-20261207-WA0026_wrefgd.jpg",
+    doc: "",
+    doc2: ""
+  }
+};
+
+// Form elements
+const form = document.getElementById("passportForm");
+const input = document.getElementById("recordCode");
+const charCounter = document.getElementById("charCounter");
+const message = document.getElementById("passportMessage");
+const redirectNotice = document.getElementById("redirectNotice");
+const button = document.getElementById("findButton");
+
+const recordPreview = document.getElementById("recordPreview");
+const previewPhoto = document.getElementById("previewPhoto");
+const previewFields = document.getElementById("previewFields");
+
+// Recent searches are disabled
+// Remove previously saved search history
+try {
+  localStorage.removeItem("kuwaitEmbassyRecentCodes");
+} catch (error) {
+  console.warn("Recent search cleanup unavailable.");
+}
+
+const MIN_CODE_LEN = 6;
+const MAX_CODE_LEN = 10;
+const CODE_REGEX = /^[A-Z0-9]{6,10}$/;
+const AUTO_REDIRECT_MS = 2000;
+
+let redirectTimer = null;
+
+const fallbackAvatar =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="148" height="184" viewBox="0 0 148 184"><rect width="148" height="184" fill="#e5efe9"/><circle cx="74" cy="64" r="28" fill="#9db8a8"/><path d="M26 160c0-28 22-48 48-48s48 20 48 48" fill="#9db8a8"/></svg>'
+  );
+
+// Stop redirect
+function stopAutoRedirect() {
+  if (redirectTimer) {
+    clearTimeout(redirectTimer);
+    redirectTimer = null;
+  }
+
+  if (redirectNotice) {
+    redirectNotice.textContent = "";
+  }
+}
+
+// Automatic redirect
+function startAutoRedirectToPersonal() {
+  stopAutoRedirect();
+
+  if (redirectNotice) {
+    redirectNotice.textContent =
+      "⏳ ከ2 ሰከንድ በኋላ ወደ personal.html በራሱ ይሄዳል...";
+  }
+
+  redirectTimer = setTimeout(() => {
+    redirectTimer = null;
+    window.location.href = "./personal.html";
+  }, AUTO_REDIRECT_MS);
+}
+
+// Clean code
+function sanitizeAlphanumeric(value) {
+  return String(value || "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "")
+    .slice(0, MAX_CODE_LEN);
+}
+
+// Input counter
+function updateInputState() {
+  if (!input) return;
+
+  const cleaned = sanitizeAlphanumeric(input.value);
+
+  if (input.value !== cleaned) {
+    input.value = cleaned;
+  }
+
+  const len = cleaned.length;
+
+  if (charCounter) {
+    charCounter.textContent = `${len} / ${MAX_CODE_LEN}`;
+    charCounter.classList.remove("ok", "warn");
+  }
+
+  input.classList.remove("valid", "invalid");
+
+  if (len === 0) return;
+
+  if (
+    len >= MIN_CODE_LEN &&
+    len <= MAX_CODE_LEN &&
+    CODE_REGEX.test(cleaned)
+  ) {
+    charCounter?.classList.add("ok");
+    input.classList.add("valid");
+  } else {
+    charCounter?.classList.add("warn");
+    input.classList.add("invalid");
+  }
+}
+
+// Validate code
+function validateCode(code) {
+  if (!code) {
+    return "እባክዎ ከ6 እስከ 10 ፊደላት ወይም ቁጥሮች ያለውን ኮድ ያስገቡ።";
+  }
+
+  if (code.length < MIN_CODE_LEN) {
+    return `ያስገቡት ኮድ በጣም አጭር ነው (${code.length} ቁምፊ)። ቢያንስ ${MIN_CODE_LEN} ፊደላት ወይም ቁጥሮች ያስገቡ።`;
+  }
+
+  if (code.length > MAX_CODE_LEN) {
+    return `ያስገቡት ኮድ ረጅም ነው። ቢበዛ ${MAX_CODE_LEN} ቁምፊዎች ብቻ ይፈቀዳሉ።`;
+  }
+
+  if (!CODE_REGEX.test(code)) {
+    return "የእንግሊዝኛ ፊደላት (A-Z) እና ቁጥሮች (0-9) ብቻ ያስገቡ።";
+  }
+
+  return "";
+}
+
+// Find person
+function findPersonByCode(rawCode) {
+  const code = sanitizeAlphanumeric(rawCode);
+
+  if (!code) return null;
+
+  if (personalRecords[code]) {
+    return {
+      code,
+      person: personalRecords[code]
+    };
+  }
+
+  for (const [key, item] of Object.entries(personalRecords)) {
+    const passport = sanitizeAlphanumeric(item.passport);
+    const elmisClean = sanitizeAlphanumeric(item.elmis);
+
+    const elmisNum = sanitizeAlphanumeric(
+      String(item.elmis || "").replace(/^ELMIS-/i, "")
+    );
+
+    if (
+      code === passport ||
+      code === elmisClean ||
+      code === elmisNum
+    ) {
+      return {
+        code: key,
+        person: item
+      };
     }
   }
+
   return null;
 }
 
+// Show preview
 function renderRecordPreview(person, matchedCode) {
+  if (!recordPreview || !previewPhoto || !previewFields) return;
+
   previewPhoto.src = person.photo || fallbackAvatar;
+
   previewFields.innerHTML = `
-    <div class="record-field-row"><b>ስም፦</b> ${person.name}</div>
-    <div class="record-field-row"><b>ፓስፖርት፦</b> ${person.passport}</div>
-    <div class="record-field-row"><b>ELMIS፦</b> ${person.elmis}</div>
-    <div class="record-field-row"><b>የቪዛ አይነት፦</b> ${person.visa} (${person.country})</div>
-    <div class="record-field-row"><b>የትውልድ ቀን / እድሜ፦</b> ${person.dob} (${person.age})</div>
-    <div class="record-field-row"><b>የመግቢያ ኮድ፦</b> ${matchedCode}</div>
+    <div class="record-field-row">
+      <b>ስም፦</b> ${person.name}
+    </div>
+
+    <div class="record-field-row">
+      <b>ፓስፖርት፦</b> ${person.passport}
+    </div>
+
+    <div class="record-field-row">
+      <b>ELMIS፦</b> ${person.elmis}
+    </div>
+
+    <div class="record-field-row">
+      <b>የቪዛ አይነት፦</b> ${person.visa} (${person.country})
+    </div>
+
+    <div class="record-field-row">
+      <b>የትውልድ ቀን / እድሜ፦</b> ${person.dob} (${person.age})
+    </div>
+
+    <div class="record-field-row">
+      <b>የመግቢያ ኮድ፦</b> ${matchedCode}
+    </div>
   `;
 
   recordPreview.classList.add("show");
 }
 
+// Example code buttons
 document.querySelectorAll("[data-fill]").forEach(el => {
   el.addEventListener("click", () => {
+    if (!input || !form) return;
+
     input.value = el.getAttribute("data-fill");
     updateInputState();
     form.requestSubmit();
   });
 });
 
-input.addEventListener("input", () => {
+// Input event
+input?.addEventListener("input", () => {
   stopAutoRedirect();
   updateInputState();
-  message.textContent = "";
-  button.disabled = false;
-  button.textContent = "መዝገቤን ፈልግ →";
-});
 
-form.addEventListener("submit", function(event) {
-  event.preventDefault();
-  stopAutoRedirect();
-  updateInputState();
-  const code = input.value;
+  if (message) message.textContent = "";
 
-  const errorMsg = validateCode(code);
-  if (errorMsg) {
-    message.style.color = "#ce1126";
-    message.textContent = errorMsg;
-    recordPreview.classList.remove("show");
-    input.focus();
-    return;
-  }
-
-  const found = findPersonByCode(code);
-  if (!found) {
-    message.style.color = "#ce1126";
-    message.textContent = `በኮድ "${code}" የተመዘገበ መረጃ አልተገኘም። እባክዎ ፊደላቱን እና ቁጥሮቹን አረጋግጠው እንደገና ይሞክሩ።`;
-    recordPreview.classList.remove("show");
-    input.focus();
-    return;
-  }
-
-  try {
-    sessionStorage.setItem("personalRecord", JSON.stringify(found.person));
-    sessionStorage.setItem("personalAccessCode", found.code);
-    saveRecentCode(code);
-
-    message.style.color = "#005a34";
-    message.textContent = "መዝገብ በትክክል ተገኝቷል። ዝርዝር መረጃው ከታች ቀርቧል።";
-    renderRecordPreview(found.person, found.code);
-    button.disabled = true;
-    button.textContent = "በመሄድ ላይ...";
-    startAutoRedirectToPersonal();
-  } catch (error) {
-    message.style.color = "#ce1126";
-    message.textContent = "የማከማቻ ስህተት ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።";
+  if (button) {
     button.disabled = false;
     button.textContent = "መዝገቤን ፈልግ →";
   }
 });
 
-const openApptModalBtn = document.getElementById("openApptModalBtn");
-const openApptFootBtn = document.getElementById("openApptFootBtn");
-const closeApptModalBtn = document.getElementById("closeApptModalBtn");
-const apptForm = document.getElementById("apptForm");
-const apptPassport = document.getElementById("apptPassport");
-const apptResult = document.getElementById("apptResult");
+// Form submit
+form?.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  stopAutoRedirect();
+  updateInputState();
+
+  const code = input.value;
+
+  const errorMsg = validateCode(code);
+
+  if (errorMsg) {
+    message.style.color = "#ce1126";
+    message.textContent = errorMsg;
+
+    recordPreview?.classList.remove("show");
+    input.focus();
+
+    return;
+  }
+
+  const found = findPersonByCode(code);
+
+  if (!found) {
+    message.style.color = "#ce1126";
+
+    message.textContent =
+      `በኮድ "${code}" የተመዘገበ መረጃ አልተገኘም። እባክዎ ፊደላቱን እና ቁጥሮቹን አረጋግጠው እንደገና ይሞክሩ።`;
+
+    recordPreview?.classList.remove("show");
+    input.focus();
+
+    return;
+  }
+
+  try {
+    // Store only the current person's record for the next page.
+    // Do not store the entered code as search history.
+    sessionStorage.setItem(
+      "personalRecord",
+      JSON.stringify(found.person)
+    );
+
+    sessionStorage.setItem(
+      "personalAccessCode",
+      found.code
+    );
+
+    message.style.color = "#005a34";
+    message.textContent =
+      "መዝገብ በትክክል ተገኝቷል። ዝርዝር መረጃው ከታች ቀርቧል።";
+
+    renderRecordPreview(found.person, found.code);
+
+    button.disabled = true;
+    button.textContent = "በመሄድ ላይ...";
+
+    startAutoRedirectToPersonal();
+
+  } catch (error) {
+    message.style.color = "#ce1126";
+    message.textContent =
+      "የማከማቻ ስህተት ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።";
+
+    button.disabled = false;
+    button.textContent = "መዝገቤን ፈልግ →";
+  }
+});
+
+// Appointment modal
+const openApptModalBtn =
+  document.getElementById("openApptModalBtn");
+
+const openApptFootBtn =
+  document.getElementById("openApptFootBtn");
+
+const closeApptModalBtn =
+  document.getElementById("closeApptModalBtn");
+
+const apptForm =
+  document.getElementById("apptForm");
+
+const apptPassport =
+  document.getElementById("apptPassport");
+
+const apptResult =
+  document.getElementById("apptResult");
 
 function openApptModal() {
   apptModal?.classList.add("open");
@@ -1624,43 +2037,66 @@ function openApptModal() {
 
 openApptModalBtn?.addEventListener("click", openApptModal);
 openApptFootBtn?.addEventListener("click", openApptModal);
-closeApptModalBtn?.addEventListener("click", () => apptModal?.classList.remove("open"));
-apptModal?.addEventListener("click", (e) => {
-  if (e.target === apptModal) apptModal.classList.remove("open");
+
+closeApptModalBtn?.addEventListener("click", () => {
+  apptModal?.classList.remove("open");
 });
 
+apptModal?.addEventListener("click", (e) => {
+  if (e.target === apptModal) {
+    apptModal.classList.remove("open");
+  }
+});
+
+// Appointment passport input
 apptPassport?.addEventListener("input", () => {
   apptPassport.value = sanitizeAlphanumeric(apptPassport.value);
 });
 
+// Appointment submit
 apptForm?.addEventListener("submit", (e) => {
   e.preventDefault();
-  const name = document.getElementById("apptName").value.trim();
-  const pass = sanitizeAlphanumeric(apptPassport.value);
-  const service = document.getElementById("apptService").value;
-  const date = document.getElementById("apptDate").value;
+
+  const name =
+    document.getElementById("apptName").value.trim();
+
+  const pass =
+    sanitizeAlphanumeric(apptPassport.value);
+
+  const service =
+    document.getElementById("apptService").value;
+
+  const date =
+    document.getElementById("apptDate").value;
 
   if (pass.length < 6 || pass.length > 10) {
     apptResult.classList.add("show");
     apptResult.style.borderLeftColor = "#ce1126";
-    apptResult.textContent = "የፓስፖርት ቁጥር ከ6 እስከ 10 ፊደላት ወይም ቁጥሮች መሆን አለበት።";
+
+    apptResult.textContent =
+      "የፓስፖርት ቁጥር ከ6 እስከ 10 ፊደላት ወይም ቁጥሮች መሆን አለበት።";
+
     return;
   }
 
-  const refCode = "KW" + Math.floor(100000 + Math.random() * 900000);
+  const refCode =
+    "KW" + Math.floor(100000 + Math.random() * 900000);
+
   apptResult.classList.add("show");
   apptResult.style.borderLeftColor = "#005a34";
+
   apptResult.innerHTML = `
     <b>✓ የቀጠሮ መለያ ቁጥርዎ ተዘጋጅቷል</b><br>
     መለያ ቁጥር፦ <b>${refCode}</b><br>
     ተገልጋይ፦ ${name} (${pass})<br>
     አገልግሎት፦ ${service} · ቀን፦ ${date}<br>
-    <small>እባክዎ ይህን ቁጥር ይዘው በስልክ +251 11 661 5411 ያረጋግጡ።</small>
+    <small>
+      እባክዎ ይህን ቁጥር ይዘው በስልክ
+      +251 11 661 5411 ያረጋግጡ።
+    </small>
   `;
 });
-
-renderRecentCodes();
-</script>
+      </script>
 
 </body>
 </html>
