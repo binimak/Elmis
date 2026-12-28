@@ -1,9 +1,4 @@
-የተሰጠውን የመዝገብ መረጃ (EP8759451) ወደ ድረ-ገጹ ማካተት እና ኮዱ ሲገባ ወደ ግላዊ የመረጃ እይታ (Personal Record View / Modal) የሚያስገባ አድርጌ አዘጋጅቼልሃለሁ።
-የተደረጉ ዋና ለውጦች
- * የመረጃ ዳታቤዝ (RECORDS): የEP8759451 መረጃ በJavaScript ውስጥ ተካቷል።
- * ቀጥታ ወደ ግላዊ እይታ መሸጋገር: በ #lookup ቅጽ ውስጥ EP8759451 ሲገባ፣ የማሳያ መልዕክት ብቻ ከማሳየት ይልቅ የግላዊ መረጃ Modal ይከፈታል (እንዲሁም በURL hash #record=EP8759451 በማስቀመጥ ገጹ ቢታደስም መረጃውን ማቆየት ይቻላል)።
- * የሰነድ እና ፎቶ ማሳያ: የተጠቃሚውን ፎቶ (photo) እና ሰነዶች (doc, doc2 ባዶ ካልሆነ) በንጹህ መልኩ ያሳያል፤ እንዲሁም የማተም (Print) አዝራር ተጨምሯል።
- * ቋንቋ ድጋፍ (አማርኛ / EN / عربي): የግላዊ መረጃው ርዕሶች እና መልዕክቶች እንደተመረጠው ቋንቋ ይቀየራሉ።
+
 <!DOCTYPE html>
 <html lang="am" dir="ltr">
 <head>
@@ -328,7 +323,6 @@ img{max-width:100%;display:block}
  padding:25px;position:relative;max-height:90vh;overflow:auto;
  box-shadow:0 20px 60px #0004;
 }
-.modal-box.wide{width:min(760px,100%)}
 .modal-close{
  position:absolute;right:16px;top:12px;border:0;
  background:#edf3f8;border-radius:9px;width:32px;height:32px;font-size:19px;
@@ -342,35 +336,6 @@ img{max-width:100%;display:block}
  border-radius:10px;outline:none;font-size:11px;background:white;
 }
 .form-group input:focus,.form-group select:focus{border-color:var(--sky)}
-
-/* Personal Record Modal Styles */
-.record-header{
- display:flex;gap:18px;align-items:center;flex-wrap:wrap;
- padding:16px;border-radius:16px;background:var(--light);border:1px solid var(--line);
- margin-bottom:18px;
-}
-.record-avatar{
- width:92px;height:92px;border-radius:16px;object-fit:cover;
- border:3px solid white;box-shadow:0 8px 20px rgba(9,43,80,.15);
-}
-.record-badge{
- display:inline-block;padding:4px 10px;border-radius:999px;
- background:var(--navy);color:var(--gold-light);font-size:10px;font-weight:700;
- margin-top:6px;
-}
-.record-grid{
- display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px;
-}
-.record-field{
- padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fafcff;
-}
-.record-field small{display:block;font-size:9px;color:var(--muted);font-weight:700;text-transform:uppercase}
-.record-field strong{font-size:12px;color:var(--navy)}
-.record-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px}
-.doc-card{border:1px solid var(--line);border-radius:14px;padding:10px;background:white}
-.doc-card img{width:100%;height:190px;object-fit:cover;border-radius:10px;margin-bottom:8px}
-.record-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-
 .office-status{
  display:inline-flex;align-items:center;gap:7px;border-radius:20px;
  padding:7px 11px;background:#e9f7ef;color:#147342;font-size:10px;font-weight:700;
@@ -435,13 +400,6 @@ body[dir="rtl"] .check-list li:before{margin-right:0;margin-left:10px}
  .portal-grid{grid-template-columns:1fr}
  .footer-grid{grid-template-columns:1fr}
  .footer-bottom{display:block;text-align:center}
- .record-grid{grid-template-columns:1fr}
-}
-@media print{
- body *{visibility:hidden}
- #recordModal,#recordModal *{visibility:visible}
- #recordModal{position:static;background:none;padding:0}
- .modal-close,.record-actions{display:none !important}
 }
 </style>
 </head>
@@ -672,14 +630,14 @@ body[dir="rtl"] .check-list li:before{margin-right:0;margin-left:10px}
    <div>
     <span class="section-kicker" style="color:var(--gold-light)">PERSONAL RECORD LOOKUP</span>
     <h2 data-i18n="lookupTitle">የማመልከቻ መረጃ ፍለጋ</h2>
-    <p data-i18n="lookupText">የፓስፖርት ወይም የመረጃ ኮድዎን ያስገቡ (ለምሳሌ፡ EP8759451) ወደ ግላዊ የመረጃ ገጽ (Personal Record) ለመሄድ።</p>
+    <p data-i18n="lookupText">የመረጃ ኮድዎን ያስገቡ (ለምሳሌ፡ EP8759451) ወደ personal.html ለመሄድ።</p>
    </div>
    <form class="lookup-form" id="passportForm">
     <label for="recordCode" data-i18n="recordLabel">የመረጃ ኮድ / RECORD CODE</label>
     <input id="recordCode" type="text" minlength="6" maxlength="10" placeholder="Enter your code (e.g. EP8759451)" autocomplete="off" required>
     <button class="btn btn-blue" type="submit" style="width:100%" data-i18n="findButton">መረጃ ፈልግ →</button>
     <div class="result-msg" id="passportMessage" role="status"></div>
-    <p class="notice" data-i18n="lookupNotice">ማስታወሻ፦ ኮድ ሲገባ በዚህ ገጽ ውስጥ የተቀመጠውን የግላዊ መረጃ እይታ (Personal Record) ይከፍታል።</p>
+    <p class="notice" data-i18n="lookupNotice">ማስታወሻ፦ ኮድ ሲገባ ወደ personal.html ይሸጋገራል።</p>
    </form>
   </div>
  </div>
@@ -785,7 +743,6 @@ body[dir="rtl"] .check-list li:before{margin-right:0;margin-left:10px}
  </div>
 </footer>
 
-<!-- Appointment Modal -->
 <div class="modal" id="apptModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
  <div class="modal-box">
   <button class="modal-close" onclick="closeAppointment()" aria-label="Close">×</button>
@@ -817,16 +774,6 @@ body[dir="rtl"] .check-list li:before{margin-right:0;margin-left:10px}
    <button class="btn btn-blue" type="submit" style="width:100%" data-i18n="submitRequest">ጥያቄውን አስገባ</button>
    <div class="result-msg" id="apptResult"></div>
   </form>
- </div>
-</div>
-
-<!-- Personal Record Modal (Personal HTML View) -->
-<div class="modal" id="recordModal" role="dialog" aria-modal="true" aria-labelledby="recordModalTitle">
- <div class="modal-box wide">
-  <button class="modal-close" onclick="closeRecordModal()" aria-label="Close">×</button>
-  <h2 id="recordModalTitle" data-i18n="personalPageTitle">የግላዊ መረጃ ገጽ (Personal Record)</h2>
-  <p data-i18n="personalPageSub">የተመዘገበው የማመልከቻና የሰነድ ዝርዝር</p>
-  <div id="recordContent"></div>
  </div>
 </div>
 
@@ -864,15 +811,14 @@ am:{
  dep1:"የኮንሱላር ጉዳዮች",dep1Text:"የዜጎች ጉዳዮችና የኮንሱላር መረጃ አገልግሎት።",dep2:"የዲፕሎማሲ ጉዳዮች",dep2Text:"የሁለቱን አገሮች የዲፕሎማሲ ግንኙነት ማስተባበር።",dep3:"የቪዛ ጉዳዮች",dep3Text:"የቪዛ ማመልከቻ ሂደትና መረጃ አገልግሎት።",dep4:"የኢኮኖሚ ጉዳዮች",dep4Text:"የኢኮኖሚና የንግድ ትብብር ግንኙነቶች።",dep5:"የአስተዳደር ክፍል",dep5Text:"የኤምባሲውን አጠቃላይ አስተዳደራዊ ሥራዎች።",dep6:"የመረጃ ክፍል",dep6Text:"ለጎብኚዎች የመረጃና የአቅጣጫ እገዛ።",
  servicesTitle:"የኮንሱላር አገልግሎቶች",servicesText:"የሚፈልጉትን የአገልግሎት መረጃ በቀላሉ ያግኙ።",serviceSearch:"አገልግሎት ይፈልጉ...",filterAll:"ሁሉም",filterVisa:"ቪዛ",filterPassport:"ፓስፖርት",filterDocument:"ሰነዶች",service1:"የስራ ቪዛ መረጃ",service1Text:"ስለ የስራ ቪዛ ማመልከቻ ሂደትና አስፈላጊ ሰነዶች መረጃ።",service2:"የቪዛ ማመልከቻ",service2Text:"የቪዛ ማመልከቻ አጠቃላይ መረጃና መመሪያዎች።",service3:"የፓስፖርት መረጃ",service3Text:"ስለ ፓስፖርት ጉዳዮችና አስፈላጊ ሰነዶች መረጃ።",service4:"የሰነድ ማረጋገጫ",service4Text:"ስለ ሰነዶች ማረጋገጫ እና ማቅረቢያ መረጃ።",service5:"የኮንሱላር ሰነዶች",service5Text:"የኮንሱላር ሰነዶች አገልግሎት መረጃ።",service6:"የጉዞ ሰነዶች",service6Text:"ለጉዞ የሚያስፈልጉ ሰነዶች አጠቃላይ መረጃ።",moreInfo:"ተጨማሪ መረጃ →",
  stepsTitle:"የአገልግሎት ሂደት",stepsText:"ከማመልከቻ በፊት የሚከተሉትን አጠቃላይ ደረጃዎች ይመልከቱ።",step1:"መረጃ ያግኙ",step1Text:"ስለሚፈልጉት አገልግሎት መረጃ ያንብቡ።",step2:"ሰነዶችን ያዘጋጁ",step2Text:"የሚያስፈልጉ ሰነዶችን ያሟሉ።",step3:"ያቅርቡ",step3Text:"በተመለከተው ኦፊሴላዊ መንገድ ያመልክቱ።",step4:"ይከታተሉ",step4Text:"በተሰጠዎት ኦፊሴላዊ የመከታተያ መንገድ ይጠቀሙ።",
- lookupTitle:"የማመልከቻ መረጃ ፍለጋ",lookupText:"የፓስፖርት ወይም የመረጃ ኮድዎን ያስገቡ (ለምሳሌ፡ EP8759451) ወደ ግላዊ የመረጃ ገጽ (Personal Record) ለመሄድ።",recordLabel:"የመረጃ ኮድ / RECORD CODE",findButton:"መረጃ ፈልግ →",lookupNotice:"ማስታወሻ፦ ኮድ ሲገባ የግላዊ መረጃ ገጹ ይከፈታል።",
+ lookupTitle:"የማመልከቻ መረጃ ፍለጋ",lookupText:"የመረጃ ኮድዎን ያስገቡ (ለምሳሌ፡ EP8759451) ወደ personal.html ለመሄድ።",recordLabel:"የመረጃ ኮድ / RECORD CODE",findButton:"መረጃ ፈልግ →",lookupNotice:"ማስታወሻ፦ ኮድ ሲገባ ወደ personal.html ይሸጋገራል።",
  faqTitle:"ብዙ ጊዜ የሚጠየቁ ጥያቄዎች",faq1:"የቪዛ ማመልከቻ ለመጀመር ምን ያስፈልጋል?",faq1Text:"የሚያስፈልጉ ሰነዶች እንደ ቪዛው ዓይነት ሊለያዩ ይችላሉ። የቅርብ ጊዜ መስፈርቶችን ከኤምባሲው ኦፊሴላዊ መረጃ ያረጋግጡ።",faq2:"የቪዛ ሂደት ለምን ያህል ጊዜ ይወስዳል?",faq2Text:"የሂደት ጊዜ እንደ ማመልከቻው ዓይነትና እንደ ሰነዶቹ ሁኔታ ይለያያል።",faq3:"የቀጠሮ ጥያቄ በዚህ ገጽ ማስያዝ እችላለሁ?",faq3Text:"የቀጠሮ ቅጹ የማሳያ ቅጽ ብቻ ነው። እውነተኛ ቀጠሮ አያስይዝም።",faq4:"የኤምባሲውን የስራ ሰዓት እንዴት ማረጋገጥ እችላለሁ?",faq4Text:"የስራ ሰዓት ከመሄድዎ በፊት በኤምባሲው ኦፊሴላዊ መንገድ ማረጋገጥ ይመከራል።",
  warningTitle:"⚠ አስፈላጊ ማስታወሻ",warningText:"ይህ ድረ-ገጽ የመረጃ ማሳያ እና የዲዛይን ፕሮጀክት ነው። ኦፊሴላዊ የኩዌት ኤምባሲ ድረ-ገጽ መሆኑ አልተረጋገጠም። በዚህ ገጽ የቪዛ ማረጋገጫ፣ የፓስፖርት ማረጋገጫ ወይም እውነተኛ ቀጠሮ ማስያዝ አይቻልም።",
  locationTitle:"አድራሻና የእውቂያ መረጃ",locationText:"የኤምባሲውን አድራሻና የመገኛ መረጃ ከኦፊሴላዊ ምንጭ ያረጋግጡ።",locationLabel:"አድራሻ:",hoursLabel:"የስራ ሰዓት:",verify:"በኦፊሴላዊ ምንጭ ያረጋግጡ።",
  portalsTitle:"ጠቃሚ የመረጃ መድረኮች",portal1:"የኩዌት የውጭ ጉዳይ ሚኒስቴር",portal2:"የኢትዮጵያ የውጭ ጉዳይ ሚኒስቴር",portal3:"የኢትዮጵያ ኢ-ቪዛ መድረክ",
  footerTitle:"የኩዌት ኤምባሲ",footerText:"የኩዌትና የኢትዮጵያ ዲፕሎማሲያዊ ግንኙነት እና የኮንሱላር መረጃ ማሳያ ገጽ።",contactInfo:"የእውቂያ መረጃ",backTop:"ወደ ላይ ↑",
  modalTitle:"የቀጠሮ ጥያቄ ቅጽ",modalText:"ይህ የቅጽ ማሳያ ነው፤ ቀጠሮ አያስይዝም።",nameLabel:"ሙሉ ስም",serviceLabel:"የሚፈልጉት አገልግሎት",choose:"ይምረጡ",visaOption:"የቪዛ መረጃ",passportOption:"የፓስፖርት ጉዳይ",documentOption:"የሰነድ ማረጋገጫ",otherOption:"ሌላ አገልግሎት",dateLabel:"የሚፈልጉት ቀን",submitRequest:"ጥያቄውን አስገባ",
- personalPageTitle:"የግላዊ መረጃ ገጽ (Personal Record)",personalPageSub:"የተመዘገበው የማመልከቻና የሰነድ ዝርዝር",
- invalidCode:"እባክዎ ከ6 እስከ 10 የፊደል ወይም የቁጥር ምልክቶች ያስገቡ።",notFoundCode:"በዚህ ኮድ የተመዘገበ ግላዊ መረጃ አልተገኘም። (ሙከራ፡ EP8759451)",appointmentResult:"የቅጽ ማሳያ ብቻ ነው። ጥያቄዎ ወደ ኤምባሲ አልተላከም፤ እውነተኛ ቀጠሮ አልተያዘም።",officeOpen:"የስራ ሰዓት ውስጥ (ጊዜያዊ መረጃ)",officeClosed:"ከመደበኛ የስራ ሰዓት ውጭ (ጊዜያዊ መረጃ)"
+ invalidCode:"እባክዎ ከ6 እስከ 10 የፊደል ወይም የቁጥር ምልክቶች ያስገቡ።",notFoundCode:"በዚህ ኮድ የተመዘገበ መረጃ አልተገኘም። (ሙከራ፡ EP8759451)",appointmentResult:"የቅጽ ማሳያ ብቻ ነው። ጥያቄዎ ወደ ኤምባሲ አልተላከም፤ እውነተኛ ቀጠሮ አልተያዘም።",officeOpen:"የስራ ሰዓት ውስጥ (ጊዜያዊ መረጃ)",officeClosed:"ከመደበኛ የስራ ሰዓት ውጭ (ጊዜያዊ መረጃ)"
 },
 en:{
  topline1:"ETHIOPIA • KUWAIT DIPLOMATIC INFORMATION",topline2:"Embassy Information & Consular Services",brandTitle:"Kuwait Embassy",navHome:"Home",navAbout:"About",navServices:"Services",navDepartments:"Departments",navLookup:"Information Lookup",navLocation:"Location",appointment:"Appointment",
@@ -883,15 +829,14 @@ en:{
  dep1:"Consular Affairs",dep1Text:"Citizen affairs and consular information services.",dep2:"Diplomatic Affairs",dep2Text:"Coordination of diplomatic relations between the two countries.",dep3:"Visa Affairs",dep3Text:"Visa application process and information services.",dep4:"Economic Affairs",dep4Text:"Economic and trade cooperation relations.",dep5:"Administration",dep5Text:"General administrative operations of the embassy.",dep6:"Information Office",dep6Text:"Information and guidance assistance for visitors.",
  servicesTitle:"Consular Services",servicesText:"Find the service information you need.",serviceSearch:"Search services...",filterAll:"All",filterVisa:"Visa",filterPassport:"Passport",filterDocument:"Documents",service1:"Work Visa Information",service1Text:"Information about work visa application procedures and required documents.",service2:"Visa Application",service2Text:"General visa application information and guidance.",service3:"Passport Information",service3Text:"Information about passport matters and required documents.",service4:"Document Authentication",service4Text:"Information about document authentication and submission.",service5:"Consular Documents",service5Text:"Information about consular document services.",service6:"Travel Documents",service6Text:"General information about documents required for travel.",moreInfo:"More Information →",
  stepsTitle:"Service Process",stepsText:"Review these general steps before applying.",step1:"Get Information",step1Text:"Read the information about the service you need.",step2:"Prepare Documents",step2Text:"Prepare all required documents.",step3:"Submit",step3Text:"Apply through the relevant official channel.",step4:"Follow Up",step4Text:"Use the official tracking method provided to you.",
- lookupTitle:"Application Information Lookup",lookupText:"Enter your code (e.g. EP8759451) to open the Personal Record view.",recordLabel:"RECORD CODE",findButton:"Search Information →",lookupNotice:"Note: Entering a valid code opens the Personal Record view.",
+ lookupTitle:"Application Information Lookup",lookupText:"Enter your code (e.g. EP8759451) to open personal.html.",recordLabel:"RECORD CODE",findButton:"Search Information →",lookupNotice:"Note: Submitting a valid code redirects to personal.html.",
  faqTitle:"Frequently Asked Questions",faq1:"What do I need to start a visa application?",faq1Text:"Required documents may vary depending on the visa type. Confirm the latest requirements through official embassy information.",faq2:"How long does visa processing take?",faq2Text:"Processing times vary depending on the application type and document status.",faq3:"Can I book an appointment on this page?",faq3Text:"The appointment form is for demonstration only. It does not book a real appointment.",faq4:"How can I confirm the embassy's working hours?",faq4Text:"It is recommended to confirm working hours through official embassy channels before visiting.",
  warningTitle:"⚠ Important Notice",warningText:"This website is an independent information display and design project. It has not been verified as the official website of the Embassy of the State of Kuwait. Visa verification, passport verification and real appointment booking are not available here.",
  locationTitle:"Contact & Location",locationText:"Please confirm the embassy address and contact details through official sources.",locationLabel:"Location:",hoursLabel:"Office hours:",verify:"Please confirm through an official source.",
  portalsTitle:"Useful Information Portals",portal1:"Kuwait Ministry of Foreign Affairs",portal2:"Ethiopia Ministry of Foreign Affairs",portal3:"Ethiopia eVisa Portal",
  footerTitle:"Kuwait Embassy",footerText:"An independent display of Kuwait–Ethiopia diplomatic relations and consular information.",contactInfo:"Contact Information",backTop:"Back to Top ↑",
  modalTitle:"Appointment Request Form",modalText:"This is a demonstration form only; it does not book an appointment.",nameLabel:"Full Name",serviceLabel:"Required Service",choose:"Choose an option",visaOption:"Visa Information",passportOption:"Passport Matter",documentOption:"Document Authentication",otherOption:"Other Service",dateLabel:"Preferred Date",submitRequest:"Submit Request",
- personalPageTitle:"Personal Record Page",personalPageSub:"Registered application and document details",
- invalidCode:"Please enter 6 to 10 letters or numbers.",notFoundCode:"No personal record found for this code. (Try: EP8759451)",appointmentResult:"This is a demonstration form only. Your request was not sent to the embassy and no real appointment was booked.",officeOpen:"Within the displayed working-hours schedule (indicative)",officeClosed:"Outside the displayed working-hours schedule (indicative)"
+ invalidCode:"Please enter 6 to 10 letters or numbers.",notFoundCode:"No record found for this code. (Try: EP8759451)",appointmentResult:"This is a demonstration form only. Your request was not sent to the embassy and no real appointment was booked.",officeOpen:"Within the displayed working-hours schedule (indicative)",officeClosed:"Outside the displayed working-hours schedule (indicative)"
 },
 ar:{
  topline1:"إثيوبيا • معلومات دبلوماسية كويتية",topline2:"معلومات السفارة والخدمات القنصلية",brandTitle:"سفارة دولة الكويت",navHome:"الرئيسية",navAbout:"عن السفارة",navServices:"الخدمات",navDepartments:"الأقسام",navLookup:"البحث عن المعلومات",navLocation:"الموقع",appointment:"طلب موعد",
@@ -902,24 +847,21 @@ ar:{
  dep1:"الشؤون القنصلية",dep1Text:"شؤون المواطنين وخدمات المعلومات القنصلية.",dep2:"الشؤون الدبلوماسية",dep2Text:"تنسيق العلاقات الدبلوماسية بين البلدين.",dep3:"شؤون التأشيرات",dep3Text:"إجراءات طلب التأشيرة والخدمات المعلوماتية.",dep4:"الشؤون الاقتصادية",dep4Text:"العلاقات الاقتصادية والتعاون التجاري.",dep5:"الإدارة",dep5Text:"الأعمال الإدارية العامة للسفارة.",dep6:"مكتب المعلومات",dep6Text:"تقديم المعلومات والإرشاد للزوار.",
  servicesTitle:"الخدمات القنصلية",servicesText:"اعثر بسهولة على معلومات الخدمة التي تحتاجها.",serviceSearch:"ابحث عن الخدمات...",filterAll:"الكل",filterVisa:"التأشيرات",filterPassport:"جواز السفر",filterDocument:"الوثائق",service1:"معلومات تأشيرة العمل",service1Text:"معلومات حول إجراءات طلب تأشيرة العمل والمستندات المطلوبة.",service2:"طلب التأشيرة",service2Text:"معلومات وإرشادات عامة حول طلب التأشيرة.",service3:"معلومات جواز السفر",service3Text:"معلومات حول شؤون جواز السفر والمستندات المطلوبة.",service4:"تصديق الوثائق",service4Text:"معلومات حول تصديق الوثائق وتقديمها.",service5:"الوثائق القنصلية",service5Text:"معلومات حول خدمات الوثائق القنصلية.",service6:"وثائق السفر",service6Text:"معلومات عامة حول الوثائق المطلوبة للسفر.",moreInfo:"معلومات إضافية ←",
  stepsTitle:"إجراءات الخدمة",stepsText:"راجع هذه الخطوات العامة قبل تقديم الطلب.",step1:"احصل على المعلومات",step1Text:"اقرأ المعلومات المتعلقة بالخدمة التي تحتاجها.",step2:"جهّز الوثائق",step2Text:"جهّز جميع الوثائق المطلوبة.",step3:"قدّم الطلب",step3Text:"قدّم الطلب عبر القنوات الرسمية المعنية.",step4:"تابع الطلب",step4Text:"استخدم وسيلة المتابعة الرسمية المقدمة لك.",
- lookupTitle:"البحث عن معلومات الطلب",lookupText:"أدخل الرمز (مثل EP8759451) لفتح صفحة السجل الشخصي.",recordLabel:"رمز السجل",findButton:"ابحث عن المعلومات ←",lookupNotice:"ملاحظة: إدخال رمز صحيح يفتح صفحة السجل الشخصي.",
+ lookupTitle:"البحث عن معلومات الطلب",lookupText:"أدخل الرمز (مثل EP8759451) للانتقال إلى personal.html.",recordLabel:"رمز السجل",findButton:"ابحث عن المعلومات ←",lookupNotice:"ملاحظة: إدخال رمز صحيح ينقلك إلى personal.html.",
  faqTitle:"الأسئلة الشائعة",faq1:"ما المطلوب لبدء طلب التأشيرة؟",faq1Text:"قد تختلف الوثائق المطلوبة حسب نوع التأشيرة. يرجى التأكد من أحدث المتطلبات عبر المعلومات الرسمية للسفارة.",faq2:"كم تستغرق معالجة التأشيرة؟",faq2Text:"تختلف مدة المعالجة حسب نوع الطلب وحالة الوثائق.",faq3:"هل يمكنني حجز موعد من هذه الصفحة؟",faq3Text:"نموذج الموعد تجريبي فقط ولا يقوم بحجز موعد حقيقي.",faq4:"كيف يمكنني التأكد من ساعات عمل السفارة؟",faq4Text:"ينصح بالتأكد من ساعات العمل عبر القنوات الرسمية للسفارة قبل الزيارة.",
  warningTitle:"⚠ تنبيه مهم",warningText:"هذا الموقع مشروع تصميم وعرض معلومات مستقل. لم يتم التحقق من كونه الموقع الرسمي لسفارة دولة الكويت. لا تتوفر هنا خدمة التحقق من التأشيرات أو جوازات السفر أو حجز المواعيد الحقيقية.",
  locationTitle:"العنوان ومعلومات الاتصال",locationText:"يرجى التأكد من عنوان السفارة وبيانات الاتصال من المصادر الرسمية.",locationLabel:"الموقع:",hoursLabel:"ساعات العمل:",verify:"يرجى التأكد من مصدر رسمي.",
  portalsTitle:"بوابات معلومات مفيدة",portal1:"وزارة الخارجية الكويتية",portal2:"وزارة الخارجية الإثيوبية",portal3:"بوابة التأشيرة الإلكترونية الإثيوبية",
  footerTitle:"سفارة دولة الكويت",footerText:"صفحة مستقلة لعرض معلومات العلاقات الدبلوماسية الكويتية الإثيوبية والخدمات القنصلية.",contactInfo:"معلومات الاتصال",backTop:"العودة للأعلى ↑",
  modalTitle:"نموذج طلب موعد",modalText:"هذا نموذج تجريبي فقط ولا يقوم بحجز موعد.",nameLabel:"الاسم الكامل",serviceLabel:"الخدمة المطلوبة",choose:"اختر",visaOption:"معلومات التأشيرة",passportOption:"شؤون جواز السفر",documentOption:"تصديق الوثائق",otherOption:"خدمة أخرى",dateLabel:"التاريخ المفضل",submitRequest:"إرسال الطلب",
- personalPageTitle:"صفحة السجل الشخصي",personalPageSub:"تفاصيل الطلب والوثائق المسجلة",
- invalidCode:"يرجى إدخال 6 إلى 10 أحرف أو أرقام.",notFoundCode:"لم يتم العثور على سجل شخصي لهذا الرمز. (جرّب: EP8759451)",appointmentResult:"هذا نموذج تجريبي فقط. لم يتم إرسال طلبك إلى السفارة ولم يتم حجز موعد حقيقي.",officeOpen:"ضمن ساعات العمل المعروضة (معلومات إرشادية)",officeClosed:"خارج ساعات العمل المعروضة (معلومات إرشادية)"
+ invalidCode:"يرجى إدخال 6 إلى 10 أحرف أو أرقام.",notFoundCode:"لم يتم العثور على سجل لهذا الرمز. (جرّب: EP8759451)",appointmentResult:"هذا نموذج تجريبي فقط. لم يتم إرسال طلبك إلى السفارة ولم يتم حجز موعد حقيقي.",officeOpen:"ضمن ساعات العمل المعروضة (معلومات إرشادية)",officeClosed:"خارج ساعات العمل المعروضة (معلومات إرشادية)"
 }
 };
 
 let currentLang="am";
-let activeRecordCode=null;
 const navLinks=document.getElementById("navlinks");
 const menuToggle=document.getElementById("menuToggle");
 const apptModal=document.getElementById("apptModal");
-const recordModal=document.getElementById("recordModal");
 
 function setLanguage(lang){
  if(!translations[lang])return;
@@ -947,10 +889,6 @@ function setLanguage(lang){
   lang==="am"?"የስራ ሰዓት መረጃ እየተፈተሸ ነው":
   lang==="ar"?"يتم فحص معلومات ساعات العمل":"Checking working-hours information";
  updateOfficeStatus();
-
- if(activeRecordCode && RECORDS[activeRecordCode]){
-  renderRecordModal(activeRecordCode, RECORDS[activeRecordCode]);
- }
 
  document.getElementById("passportMessage").style.display="none";
  document.getElementById("apptResult").style.display="none";
@@ -982,28 +920,13 @@ function openAppointment(){
 }
 function closeAppointment(){
  apptModal.classList.remove("show");
- if(!recordModal.classList.contains("show"))document.body.style.overflow="";
+ document.body.style.overflow="";
 }
-function closeRecordModal(){
- recordModal.classList.remove("show");
- activeRecordCode=null;
- if(window.location.hash.startsWith("#record=")){
-  history.replaceState(null,"","#lookup");
- }
- if(!apptModal.classList.contains("show"))document.body.style.overflow="";
-}
-
 apptModal.addEventListener("click",event=>{
  if(event.target===apptModal)closeAppointment();
 });
-recordModal.addEventListener("click",event=>{
- if(event.target===recordModal)closeRecordModal();
-});
 document.addEventListener("keydown",event=>{
- if(event.key==="Escape"){
-  closeAppointment();
-  closeRecordModal();
- }
+ if(event.key==="Escape")closeAppointment();
 });
 document.getElementById("year").textContent=new Date().getFullYear();
 
@@ -1051,78 +974,6 @@ document.querySelectorAll(".faq-question").forEach(question=>{
  });
 });
 
-function escapeHtml(value){
- return String(value ?? "").replace(/[&<>"']/g, ch => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[ch]));
-}
-
-function renderRecordModal(code, r){
- const labels = currentLang === "am" ? {
-  passport:"ፓስፖርት",gender:"ጾታ",age:"ዕድሜ",nationality:"ዜግነት",dob:"የትውልድ ቀን",
-  elmis:"ELMIS መለያ",occupation:"ሥራ / Occupation",phone:"ስልክ",birth:"የትውልድ ቦታ",
-  visa:"የቪዛ ዓይነት",country:"መድረሻ ሀገር",moi:"MOI Reference",doc1:"ሰነድ 1",doc2:"ሰነድ 2",
-  print:"አትም / Print",close:"ዝጋ"
- } : currentLang === "ar" ? {
-  passport:"جواز السفر",gender:"الجنس",age:"العمر",nationality:"الجنسية",dob:"تاريخ الميلاد",
-  elmis:"رقم ELMIS",occupation:"المهنة",phone:"الهاتف",birth:"مكان الميلاد",
-  visa:"نوع التأشيرة",country:"الدولة",moi:"مرجع MOI",doc1:"المستند 1",doc2:"المستند 2",
-  print:"طباعة",close:"إغلاق"
- } : {
-  passport:"Passport",gender:"Gender",age:"Age",nationality:"Nationality",dob:"Date of Birth",
-  elmis:"ELMIS ID",occupation:"Occupation",phone:"Phone",birth:"Place of Birth",
-  visa:"Visa Type",country:"Destination",moi:"MOI Reference",doc1:"Document 1",doc2:"Document 2",
-  print:"Print",close:"Close"
- };
-
- const doc2Html = r.doc2 && r.doc2.trim() !== ""
-  ? `<div class="doc-card"><img src="${escapeHtml(r.doc2.trim())}" alt="Document 2"><a class="text-link" href="${escapeHtml(r.doc2.trim())}" target="_blank" rel="noopener">${labels.doc2} ↗</a></div>`
-  : "";
-
- document.getElementById("recordContent").innerHTML = `
-  <div class="record-header">
-   ${r.photo ? `<img class="record-avatar" src="${escapeHtml(r.photo.trim())}" alt="${escapeHtml(r.name)}">` : ""}
-   <div>
-    <h3 style="color:var(--navy);font-size:17px">${escapeHtml(r.name)}</h3>
-    <span class="record-badge">CODE: ${escapeHtml(code)} • ${escapeHtml(r.visa)}</span>
-   </div>
-  </div>
-  <div class="record-grid">
-   <div class="record-field"><small>${labels.passport}</small><strong>${escapeHtml(r.passport)}</strong></div>
-   <div class="record-field"><small>${labels.moi}</small><strong>${escapeHtml(r.moiReference)}</strong></div>
-   <div class="record-field"><small>${labels.elmis}</small><strong>${escapeHtml(r.elmis)}</strong></div>
-   <div class="record-field"><small>${labels.occupation}</small><strong>${escapeHtml(r.occupation)}</strong></div>
-   <div class="record-field"><small>${labels.country}</small><strong>${escapeHtml(r.country)}</strong></div>
-   <div class="record-field"><small>${labels.phone}</small><strong>${escapeHtml(r.phone)}</strong></div>
-   <div class="record-field"><small>${labels.gender}</small><strong>${escapeHtml(r.gender)}</strong></div>
-   <div class="record-field"><small>${labels.age}</small><strong>${escapeHtml(r.age)}</strong></div>
-   <div class="record-field"><small>${labels.dob}</small><strong>${escapeHtml(r.dob)}</strong></div>
-   <div class="record-field"><small>${labels.nationality}</small><strong>${escapeHtml(r.nationality)}</strong></div>
-   <div class="record-field"><small>${labels.birth}</small><strong>${escapeHtml(r.birth)}</strong></div>
-  </div>
-  <div class="record-docs">
-   ${r.doc ? `<div class="doc-card"><img src="${escapeHtml(r.doc.trim())}" alt="Document 1"><a class="text-link" href="${escapeHtml(r.doc.trim())}" target="_blank" rel="noopener">${labels.doc1} ↗</a></div>` : ""}
-   ${doc2Html}
-  </div>
-  <div class="record-actions">
-   <button class="btn btn-outline" type="button" onclick="window.print()">${labels.print}</button>
-   <button class="btn btn-blue" type="button" onclick="closeRecordModal()">${labels.close}</button>
-  </div>
- `;
-}
-
-function openPersonalRecord(code){
- const clean = String(code || "").toUpperCase().trim();
- const record = RECORDS[clean];
- if(!record)return false;
- activeRecordCode = clean;
- window.location.hash = "record=" + encodeURIComponent(clean);
- renderRecordModal(clean, record);
- recordModal.classList.add("show");
- document.body.style.overflow = "hidden";
- return true;
-}
-
 const passportForm=document.getElementById("passportForm");
 const recordCode=document.getElementById("recordCode");
 const passportMessage=document.getElementById("passportMessage");
@@ -1141,20 +992,16 @@ passportForm.addEventListener("submit",event=>{
   passportMessage.textContent=translations[currentLang].invalidCode;
   return;
  }
- if(openPersonalRecord(code)){
-  passportMessage.style.display="none";
+ const person=RECORDS[code];
+ if(!person){
+  passportMessage.style.background="#fff5dc";
+  passportMessage.style.color="#77540b";
+  passportMessage.textContent=translations[currentLang].notFoundCode;
   return;
  }
- passportMessage.style.background="#fff5dc";
- passportMessage.style.color="#77540b";
- passportMessage.textContent=translations[currentLang].notFoundCode;
+ sessionStorage.setItem("personalRecord",JSON.stringify(person));
+ window.location.href="personal.html?passport="+encodeURIComponent(code);
 });
-
-// Open record if URL already has #record=...
-if(window.location.hash.startsWith("#record=")){
- const hashCode = decodeURIComponent(window.location.hash.replace("#record=",""));
- openPersonalRecord(hashCode);
-}
 
 document.getElementById("appointmentForm").addEventListener("submit",event=>{
  event.preventDefault();
@@ -1187,4 +1034,3 @@ setInterval(updateOfficeStatus,60000);
 
 </body>
 </html>
-
